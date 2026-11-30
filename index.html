@@ -1225,6 +1225,59 @@ body { overflow-x: clip; }
   .term, .term-in, .modal-head input, .pets-page input[type=text], .cheat-pg { font-size: 16px; }
 }
 
+/* ---- My files ---- */
+.dock-body.has-files { grid-template-columns: 272px minmax(0, 1fr); }
+.files-pane { display: none; flex-direction: column; min-height: 0; overflow: auto; border-right: 2px solid var(--line-strong); background: var(--bg-soft, var(--bg)); }
+.dock-body.has-files .files-pane { display: flex; }
+.files-head { display: flex; align-items: center; gap: 8px; padding: 10px 10px 8px; position: sticky; top: 0; background: inherit; z-index: 1; }
+.files-head b { font-size: 14px; white-space: nowrap; }
+.files-list { display: flex; flex-direction: column; padding: 0 6px 8px; }
+.file-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; text-align: left; width: 100%; padding: 7px 8px; margin: 2px 0; font: inherit; color: var(--fg); background: transparent; border: 1px solid transparent; border-left: 3px solid transparent; cursor: pointer; }
+.file-row:hover { background: var(--surface-2); }
+.file-row.on { background: var(--surface-2); border-left-color: var(--accent); }
+.fr-name { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fr-meta { grid-column: 1; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fr-run { grid-row: 1 / span 2; grid-column: 2; font: 700 11px var(--font-mono); padding: 2px 6px; border: 1px solid var(--line-strong); color: var(--muted); }
+.fr-run.ok { color: var(--ok, #8dff9e); border-color: currentColor; }
+.fr-run.bad { color: var(--err, #ff6b8a); border-color: currentColor; }
+.scratchrow .fr-meta { grid-column: 1 / span 2; }
+.files-empty { margin: 8px 6px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.files-cur { margin: 4px 8px 10px; padding: 10px; border: 1px solid var(--line-strong); background: var(--surface); }
+.fc-title { font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+.fc-meta { font-size: 12px; margin: 3px 0 8px; }
+.fc-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.file-notes { width: 100%; margin-top: 10px; padding: 8px; font: inherit; font-size: 13px; line-height: 1.4; color: var(--fg); background: var(--bg); border: 1px solid var(--line-strong); resize: vertical; }
+.files-foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px 10px; border-top: 1px solid var(--line); }
+.dock-tools .files-toggle { margin-left: auto; }
+.file-label { font: 600 13px var(--font-mono); color: var(--accent); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-label.scratch { color: var(--muted); font-weight: 500; }
+.file-input { width: 100%; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--fg); background: var(--bg); border: 2px solid var(--line-strong); }
+.file-input:focus { outline: none; border-color: var(--accent); }
+.file-ask-btns { display: flex; gap: 8px; margin-top: 14px; }
+.file-hist { display: grid; gap: 10px; }
+.file-revs { display: flex; flex-direction: column; max-height: 180px; overflow: auto; border: 1px solid var(--line-strong); }
+.file-rev { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; font: inherit; text-align: left; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.file-rev:hover, .file-rev.on { background: var(--surface-2); }
+.file-prev { margin: 0; max-height: 240px; overflow: auto; padding: 10px; font: 13px/1.5 var(--font-mono); background: var(--bg); border: 1px solid var(--line-strong); white-space: pre; }
+.files-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.files-page .linkbtn { font: inherit; font-weight: 700; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+.files-page .linkbtn:hover { text-decoration: underline; }
+.file-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 900px) {
+  .dock-body.has-files { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .dock-body.has-files .files-pane { max-height: 40vh; border-right: 0; border-bottom: 2px solid var(--line-strong); }
+  .files-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .file-label { max-width: 120px; }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  #footer .f-right a:nth-child(1), #footer .f-right a:nth-child(6), #footer .f-right a:nth-child(8) { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1020px) {
+  #footer .f-right a:nth-child(3), #footer .f-right a:nth-child(5) { display: none; }
+  #footer .f-count { display: none; }
+}
+
+
 /* ---- cheat notes page ---- */
 .cheat-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .cheat-actions .btn { text-decoration: none; display: inline-flex; align-items: center; }
@@ -12945,14 +12998,14 @@ class Terminal {
   }
 
   // ---- running programs in the browser ---------------------------------------------------------
-  async start(mode, code = "") {
+  async start(mode, code = "", opts = {}) {
     await this.stop();
     this.mode = mode; this.inTrace = false; this.waiting = false;
     const id = ++this.runId;
     this.reset();
     this.setRunning(true);
     if (mode === "repl") return this.startRepl(id);
-    this.code = code; this.inputs = []; this.seed = (Math.random() * 1e9) | 0;
+    this.code = code; this.entry = opts.entry || "main.py"; this.extra = opts.files || {}; this.inputs = []; this.seed = (Math.random() * 1e9) | 0;
     return this.runScript(id);
   }
 
@@ -12974,9 +13027,9 @@ class Terminal {
     if (!(await this._engineReady(engine, id))) return;
     this.reset(); this.inTrace = false; this.buf = ""; this.waiting = false;
     this.prompt.textContent = ""; this.promptText = ""; this.fit();
-    this.print("$ python main.py\n", "t-dim");
+    this.print(`$ python ${this.entry}\n`, "t-dim");
     const started = performance.now();
-    const res = await engine.run({ files: { "main.py": this.code }, inputs: [...this.inputs], interactive: true, seed: this.seed },
+    const res = await engine.run({ files: { ...this.extra, [this.entry]: this.code }, entry: this.entry, inputs: [...this.inputs], interactive: true, seed: this.seed },
       { onOut: t => { if (id === this.runId) { this.buf += t; this.onOut(t); } }, limitMs: 10000 });
     if (id !== this.runId) return;
     if (res.need_input) { this.waiting = true; this.input.focus(); this.root.scrollTop = this.root.scrollHeight; return; }
@@ -13003,6 +13056,7 @@ class Terminal {
     if (h) this.onHint(h);
     this.prompt.textContent = ""; this.promptText = ""; this.waiting = false;
     this.setRunning(false);
+    emit("run-done", { terminal: this.name, code, seconds, out: this.buf });
   }
 
   onOut(text) {
@@ -13120,6 +13174,10 @@ class Dock {
     this.tabRepl = el("button", { class: "btn alt small", onclick: () => this.show("repl") }, "REPL");
     this.fullBtn = el("button", { class: "icon-btn", title: "Toggle full screen", onclick: () => this.setFull(!this.full), html: icon("maximize", 16) });
     this.status = el("span", { class: "state" }, "Idle");
+    this.filesBtn = el("button", { class: "btn alt small files-toggle", title: "My files: save, reopen and revise your code", "aria-expanded": "false", onclick: () => this.setFilesOpen(!this.filesOpen) }, "Files");
+    this.saveBtn = el("button", { class: "btn alt small", onclick: () => this.saveVersion() }, "Save as file");
+    this.fileLabel = el("span", { class: "file-label", "aria-live": "polite" }, "Scratch pad");
+    this.filesPane = el("aside", { class: "files-pane", "aria-label": "My files" });
     this.restartBtn = el("button", { class: "btn ghost small", id: "repl-restart", title: "Restart the REPL", onclick: () => this.restartRepl(), html: `${icon("reset", 14)} Restart` });
     const closeBtn = el("button", { class: "icon-btn", title: "Close (Esc)", "aria-label": "Close practice terminal", onclick: () => this.close(), html: icon("x", 16) });
     const bar = el("div", { class: "dock-bar" },
@@ -13128,24 +13186,26 @@ class Dock {
         el("span", { class: "sp" }), el("span", { class: "dock-hint" }, "Esc to close"), this.fullBtn, closeBtn),
       el("div", { class: "dock-tools" }, this.tabScript, this.tabRepl, this.runBtn, this.stopBtn,
         el("button", { class: "btn ghost small", title: "Clear output (Ctrl+L)", onclick: () => this.terminal().clear() }, "Clear"),
-        this.restartBtn, this.status));
+        this.restartBtn, this.status, this.filesBtn, this.saveBtn, this.fileLabel));
     this.paneScript = el("div", { class: "dock-pane pane-script on" });
     this.paneRepl = el("div", { class: "dock-pane pane-repl" });
-    this.root.append(el("div", { id: "dock-resize", title: "Drag to resize" }), bar, el("div", { class: "dock-body" }, this.paneScript, this.paneRepl));
+    this.body = el("div", { class: "dock-body" }, this.filesPane, this.paneScript, this.paneRepl);
+    this.root.append(el("div", { id: "dock-resize", title: "Drag to resize" }), bar, this.body);
     this.editor = new CodeEditor(this.paneScript, {
       value: STARTER, fill: true, onRun: () => this.run(),
-      onChange: code => saveCode("scratch", code),
+      onChange: code => this.onEdit(code),
     });
     this.scriptTerm = new Terminal(this.paneScript, { mode: "script", name: "script" });
     this.replTerm = new Terminal(this.paneRepl, { mode: "repl", name: "repl" });
     on("run-state", d => this.onState(d));
     this.initResize();
+    filesInitDock(this);
     this.show("script");
   }
 
   terminal() { return this.tab === "repl" ? this.replTerm : this.scriptTerm; }
 
-  restoreScratch() { this.editor.setValue(savedCode("scratch", STARTER)); }
+  restoreScratch() { if (this.fileId) return; this._loading = true; this.editor.setValue(savedCode("scratch", STARTER)); this._loading = false; }
 
   onState({ terminal, running }) {
     if (terminal === this.terminal().name) {
@@ -13176,7 +13236,7 @@ class Dock {
     emit("dock", { open: true });
   }
 
-  close() { this.viaPlayground = false; this.setFull(false); this.root.classList.add("hidden"); emit("dock", { open: false }); }
+  close() { filesPersistNow(); this.viaPlayground = false; this.setFull(false); this.root.classList.add("hidden"); emit("dock", { open: false }); }
   toggle() { this.root.classList.contains("hidden") ? this.open() : this.close(); }
   isOpen() { return !this.root.classList.contains("hidden"); }
 
@@ -13190,7 +13250,7 @@ class Dock {
 
   run() {
     if (this.tab === "repl") { if (!this.replTerm.running) this.replTerm.start("repl"); return; }
-    this.scriptTerm.start("script", this.editor.value);
+    this.scriptTerm.start("script", this.editor.value, this.runOpts());
   }
 
   restartRepl() { this.replTerm.start("repl"); }
@@ -13198,6 +13258,7 @@ class Dock {
   /** Put code in the script editor, open the dock and (optionally) run it. */
   load(code, { run = true } = {}) {
     this.open("script");
+    this.detachFile();
     this.editor.setValue(code);
     if (run) this.run();
   }
@@ -13765,7 +13826,7 @@ function searchOverlay() {
 
 function shortcutsOverlay() {
   const rows = [
-    ["Ctrl+Enter", "Run the code in the focused editor"], ["Ctrl+`", "Show or hide the practice terminal"],
+    ["Ctrl+Enter", "Run the code in the focused editor"], ["Ctrl+S", "Save a version of the open file in the terminal"], ["Ctrl+`", "Show or hide the practice terminal"],
     ["Esc", "Close dialogs, leave full screen"], ["/ or Ctrl+K", "Search"], ["?", "This help"],
     ["Alt+Left / Alt+Right", "Previous or next chapter"], ["Tab / Shift+Tab", "Indent or dedent in the editor"],
     ["Up / Down", "Command history in the REPL"], ["Ctrl+C", "Interrupt the running program"],
@@ -13801,6 +13862,7 @@ function toggleTheme() {
 function activeTab(hash = location.hash) {
   if (/^#\/projects?(\/|$)/.test(hash)) return "projects";
   if (hash === "#/glossary") return "glossary";
+  if (hash === "#/files") return "files";
   if (hash === "#/pets") return "pets";
   if (hash === "#/cheatnotes") return "cheatnotes";
   if (hash === "#/mode") return "";
@@ -13863,6 +13925,7 @@ function buildSidebar(activeHash = location.hash) {
     navItem({ href: "#/projects", label: "All projects", active: activeHash === "#/projects" }),
     navItem({ href: "#/glossary", label: "Glossary", active: activeHash === "#/glossary" }),
     navItem({ href: "#/playground", label: "Playground", active: activeHash === "#/playground" }),
+    navItem({ href: "#/files", label: "My files", active: activeHash === "#/files" }),
     navItem({ href: "#/pets", label: "Pets", active: activeHash === "#/pets" }),
     navItem({ href: "#/cheatnotes", label: "Cheat notes", active: activeHash === "#/cheatnotes" }),
     navItem({ href: "#/mode", label: "Mode: " + (state.meta.mode ? state.meta.mode.toUpperCase() : "choose"), active: activeHash === "#/mode" }));
@@ -13932,6 +13995,7 @@ async function route() {
       api.post("/api/progress/last", { kind: "project", id: m[1] }).catch(() => {});
       state.progress.last = { kind: "project", id: m[1] };
     } else if (hash === "#/projects") { projectsView(main); title = "Projects"; }
+    else if (hash === "#/files") { filesView(main); title = "My files"; }
     else if (hash === "#/pets") { petsView(main); title = "Pets"; }
     else if (hash === "#/cheatnotes") { cheatView(main); title = "Cheat notes"; }
     else if (hash === "#/glossary") { await glossaryView(main); title = "Glossary"; }
@@ -14045,7 +14109,7 @@ function buildFooter() {
   $("#footer").replaceChildren(
     el("div", { class: "f-left", html: `<span>${flowstLogo(14)}</span>` }),
     el("div", { class: "f-mode" }, el("span", { class: "f-dim" }, chosen ? "Mode" : "Choose a mode"), seg, el("span", { class: "f-dim f-count" }, `${open} of ${total} chapters open`)),
-    el("nav", { class: "f-right", "aria-label": "Footer" }, el("a", { href: "#/mode" }, "Choose mode"), el("a", { href: "#/projects" }, "Projects"), el("a", { href: "#/glossary" }, "Glossary"), el("a", { href: "#/pets" }, "Pets"), el("a", { href: "#/cheatnotes" }, "Cheat notes"), el("button", { class: "linkbtn", onclick: settingsOverlay }, "Settings"), el("button", { class: "linkbtn", onclick: shortcutsOverlay }, "Shortcuts")));
+    el("nav", { class: "f-right", "aria-label": "Footer" }, el("a", { href: "#/mode" }, "Choose mode"), el("a", { href: "#/projects" }, "Projects"), el("a", { href: "#/glossary" }, "Glossary"), el("a", { href: "#/files" }, "My files"), el("a", { href: "#/pets" }, "Pets"), el("a", { href: "#/cheatnotes" }, "Cheat notes"), el("button", { class: "linkbtn", onclick: settingsOverlay }, "Settings"), el("button", { class: "linkbtn", onclick: shortcutsOverlay }, "Shortcuts")));
 }
 
 // ---- pixel pets -------------------------------------------------------------------------------
@@ -15346,6 +15410,377 @@ addEventListener("keydown", e => {
 });
 applySettings();
 
+// ---- files.js: "My files" for the practice terminal ----------------------------------------------
+// Saved .py files live in this browser (localStorage). Each file keeps its code, notes, run record and
+// older versions, so a learner can come back to revise. Saved files can import each other when run.
+const FILES_KEY = "flowst:files:v1";
+const FILES_MAX = 200, FILE_MAX_CHARS = 200000, REVS_MAX = 25;
+const filesDb = { files: {}, active: null };
+
+function filesLoad() {
+  try {
+    const d = JSON.parse(store.get(FILES_KEY));
+    if (d && typeof d.files === "object" && d.files) {
+      filesDb.files = d.files;
+      filesDb.active = d.active && d.files[d.active] ? d.active : null;
+    }
+  } catch { /* start with no files */ }
+}
+let filesWarned = false;
+function filesPersistNow() {
+  try { localStorage.setItem(FILES_KEY, JSON.stringify(filesDb)); filesWarned = false; return true; }
+  catch {
+    if (!filesWarned) { filesWarned = true; toast("Could not save your files: browser storage is full or blocked. Download a copy.", "err"); }
+    return false;
+  }
+}
+const filesPersist = debounce(filesPersistNow, 350);
+window.addEventListener("pagehide", filesPersistNow);
+filesLoad();
+
+const filesList = () => Object.values(filesDb.files).sort((a, b) => b.updated - a.updated);
+const fileById = id => (id && filesDb.files[id]) || null;
+const fileId = () => "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const countLines = code => (code ? code.replace(/\n+$/, "").split("\n").length : 0);
+
+function ago(ts) {
+  const s = Math.max(0, (Date.now() - ts) / 1000);
+  if (s < 45) return "just now";
+  if (s < 3600) return Math.round(s / 60) + " min ago";
+  if (s < 86400) return Math.round(s / 3600) + " h ago";
+  if (s < 86400 * 30) return Math.round(s / 86400) + " d ago";
+  return new Date(ts).toLocaleDateString();
+}
+const stamp = ts => new Date(ts).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+
+/** A safe, unique file name that ends in .py. */
+function cleanFileName(raw, exceptId = null) {
+  let n = String(raw || "").trim().replace(/\s+/g, "_").replace(/[^\p{L}\p{N}_.\-]/gu, "");
+  n = n.replace(/^\.+/, "");
+  if (!n) n = "untitled";
+  if (!/\.py$/i.test(n)) n += ".py";
+  n = n.slice(0, 60);
+  if (!/\.py$/i.test(n)) n = n.slice(0, 57) + ".py";
+  const taken = new Set(Object.values(filesDb.files).filter(f => f.id !== exceptId).map(f => f.name.toLowerCase()));
+  if (!taken.has(n.toLowerCase())) return n;
+  const base = n.replace(/\.py$/i, "");
+  for (let i = 2; i < 999; i++) if (!taken.has(`${base}_${i}.py`.toLowerCase())) return `${base}_${i}.py`;
+  return n;
+}
+
+function filesNew(name, code = "") {
+  if (Object.keys(filesDb.files).length >= FILES_MAX) { toast(`You can keep up to ${FILES_MAX} files. Delete some first.`, "err"); return null; }
+  const now = Date.now();
+  const f = { id: fileId(), name: cleanFileName(name), code: String(code).slice(0, FILE_MAX_CHARS), created: now, updated: now, runs: 0, lastRun: null, notes: "", revs: [] };
+  filesDb.files[f.id] = f;
+  filesPersistNow();
+  return f;
+}
+
+function filesSave(id, code) {
+  const f = fileById(id); if (!f) return;
+  f.code = String(code).slice(0, FILE_MAX_CHARS); f.updated = Date.now();
+  filesPersist();
+}
+
+/** Keep a restorable version (skips if nothing changed since the last one). */
+function filesSnapshot(id, label = "") {
+  const f = fileById(id); if (!f) return false;
+  const last = f.revs[f.revs.length - 1];
+  if (last && last.code === f.code) return false;
+  if (!f.code.trim()) return false;
+  f.revs.push({ at: Date.now(), code: f.code, label });
+  if (f.revs.length > REVS_MAX) f.revs.splice(0, f.revs.length - REVS_MAX);
+  filesPersistNow();
+  return true;
+}
+
+function filesRename(id, name) {
+  const f = fileById(id); if (!f) return null;
+  f.name = cleanFileName(name, id); f.updated = Date.now(); filesPersistNow();
+  return f.name;
+}
+function filesDelete(id) { delete filesDb.files[id]; if (filesDb.active === id) filesDb.active = null; filesPersistNow(); }
+function filesDuplicate(id) {
+  const f = fileById(id); if (!f) return null;
+  const copy = filesNew(f.name.replace(/\.py$/i, "") + "_copy", f.code);
+  if (copy) { copy.notes = f.notes; filesPersistNow(); }
+  return copy;
+}
+function filesRecordRun(id, exit, seconds, out) {
+  const f = fileById(id); if (!f) return;
+  f.runs = (f.runs || 0) + 1;
+  f.lastRun = { at: Date.now(), exit: exit === null || exit === undefined ? null : exit, secs: seconds, out: String(out || "").slice(-1500) };
+  filesPersistNow();
+}
+/** Other saved files that can be imported by the one being run. */
+function filesBundle(exceptId) {
+  const out = {};
+  for (const f of Object.values(filesDb.files)) {
+    if (f.id === exceptId) continue;
+    if (/^[A-Za-z_][A-Za-z0-9_]*\.py$/.test(f.name)) out[f.name] = f.code;
+  }
+  return out;
+}
+
+// ---- downloads, uploads and backups ----------------------------------------------------------------
+function downloadText(name, text, type = "text/plain") {
+  const url = URL.createObjectURL(new Blob([text], { type: type + ";charset=utf-8" }));
+  const a = el("a", { href: url, download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+const filesDownload = id => { const f = fileById(id); if (f) downloadText(f.name, f.code, "text/x-python"); };
+function filesExportAll() {
+  const list = filesList();
+  if (!list.length) { toast("No files to back up yet.", "err"); return; }
+  downloadText(`flowst-files-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: "flowst-files", version: 1, exported: new Date().toISOString(), files: list }, null, 1), "application/json");
+  toast(`Backed up ${list.length} file${list.length === 1 ? "" : "s"}.`);
+}
+function pickFiles(accept, multiple, onFiles) {
+  const input = el("input", { type: "file", accept, multiple: multiple ? "" : null, style: "position:fixed;left:-9999px" });
+  input.addEventListener("change", async () => { const fs = [...input.files]; input.remove(); if (fs.length) await onFiles(fs); });
+  document.body.append(input); input.click();
+}
+function filesUpload(done) {
+  pickFiles(".py,.txt,text/x-python,text/plain", true, async fs => {
+    let n = 0, last = null;
+    for (const file of fs) {
+      if (file.size > FILE_MAX_CHARS) { toast(`${file.name} is too big (limit about 200 KB).`, "err"); continue; }
+      const text = await file.text();
+      if (text.includes("\u0000")) { toast(`${file.name} does not look like a text file.`, "err"); continue; }
+      const f = filesNew(file.name, text); if (f) { n++; last = f; }
+    }
+    if (n) toast(`Added ${n} file${n === 1 ? "" : "s"}.`);
+    if (done) done(last);
+  });
+}
+function filesImportBackup(done) {
+  pickFiles(".json,application/json", false, async ([file]) => {
+    try {
+      const d = JSON.parse(await file.text());
+      if (!d || d.app !== "flowst-files" || !Array.isArray(d.files)) throw new Error("not a FLOWST backup");
+      let n = 0;
+      for (const src of d.files) {
+        if (!src || typeof src.code !== "string" || typeof src.name !== "string") continue;
+        const f = filesNew(src.name, src.code); if (!f) break;
+        f.notes = String(src.notes || "").slice(0, 4000); f.runs = Number(src.runs) || 0;
+        f.created = Number(src.created) || f.created; f.updated = Number(src.updated) || f.updated;
+        f.revs = (Array.isArray(src.revs) ? src.revs : []).filter(r => r && typeof r.code === "string").slice(-REVS_MAX).map(r => ({ at: Number(r.at) || Date.now(), code: r.code, label: String(r.label || "") }));
+        n++;
+      }
+      filesPersistNow();
+      toast(`Restored ${n} file${n === 1 ? "" : "s"} from the backup.`);
+      if (done) done();
+    } catch (err) { toast("That file is not a FLOWST backup.", "err"); }
+  });
+}
+
+// ---- small dialogs ----------------------------------------------------------------------------------
+function askText({ title, label, value = "", ok = "Save" }) {
+  return new Promise(resolve => {
+    const input = el("input", { type: "text", value, "aria-label": label, maxlength: "60", autocomplete: "off", spellcheck: "false", class: "file-input" });
+    const done = v => { closeOverlay(); resolve(v); };
+    const submit = () => done(input.value.trim());
+    input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
+    openModal([
+      el("div", { class: "modal-head" }, el("b", {}, title)),
+      el("div", { class: "modal-body file-ask" }, el("p", { class: "muted", style: "margin:0 0 10px" }, label), input,
+        el("div", { class: "file-ask-btns" }, el("button", { class: "btn", onclick: submit }, ok), el("button", { class: "btn alt", onclick: () => done(null) }, "Cancel"))),
+    ]);
+    setTimeout(() => { input.focus(); input.select(); }, 30);
+  });
+}
+
+function historyOverlay(id, onRestore) {
+  const f = fileById(id); if (!f) return;
+  const body = el("div", { class: "modal-body file-hist" });
+  let sel = -1;
+  const preview = el("pre", { class: "file-prev" }, "Pick a version to preview it.");
+  const restore = el("button", { class: "btn", disabled: true }, "Restore this version");
+  const list = el("div", { class: "file-revs" });
+  const draw = () => {
+    const revs = f.revs.slice().reverse();
+    list.replaceChildren(...(revs.length ? revs.map((r, i) => el("button", { class: "file-rev" + (i === sel ? " on" : ""), onclick: () => {
+      sel = i; preview.textContent = r.code; restore.disabled = false; draw();
+    } }, el("b", {}, stamp(r.at)), el("span", { class: "muted" }, `${countLines(r.code)} lines${r.label ? " · " + r.label : ""}`)))
+      : [el("p", { class: "muted", style: "margin:0;padding:10px" }, "No saved versions yet. Press Ctrl+S in the terminal, or run the file, to keep one.")]));
+  };
+  restore.addEventListener("click", () => {
+    const r = f.revs.slice().reverse()[sel]; if (!r) return;
+    filesSnapshot(id, "before restore");
+    f.code = r.code; f.updated = Date.now(); filesPersistNow();
+    closeOverlay(); onRestore(); toast("Version restored.");
+  });
+  draw();
+  body.append(list, preview, el("div", { class: "file-ask-btns" }, restore, el("button", { class: "btn alt", onclick: closeOverlay }, "Close")));
+  openModal([el("div", { class: "modal-head" }, el("b", {}, "History: " + f.name)), body]);
+}
+
+/** A button that needs a second click, so nothing is deleted by accident. */
+function twoStep(label, armedLabel, action, cls = "btn danger small") {
+  let armed = false, t = null;
+  const b = el("button", { class: cls }, label);
+  b.addEventListener("click", e => {
+    e.stopPropagation();
+    if (!armed) { armed = true; b.textContent = armedLabel; t = setTimeout(() => { armed = false; b.textContent = label; }, 3500); return; }
+    clearTimeout(t); armed = false; b.textContent = label; action();
+  });
+  return b;
+}
+
+// ---- the dock side: file list next to the editor ---------------------------------------------------
+function filesInitDock(d) {
+  d.fileId = null; d._loading = false; d.snapT = null;
+  d.filesOpen = store.get("flowst:files-open") === "1";
+  d.renderFiles = () => renderFilesPane(d);
+  d.setFilesOpen = on => {
+    d.filesOpen = on; store.set("flowst:files-open", on ? "1" : "0");
+    d.body.classList.toggle("has-files", on); d.filesBtn.classList.toggle("on", on);
+    d.filesBtn.setAttribute("aria-expanded", String(on));
+    if (on) d.renderFiles();
+  };
+  d.onEdit = code => {
+    if (d._loading) return;
+    if (d.fileId) { filesSave(d.fileId, code); d.updateFileUi(false); } else saveCode("scratch", code);
+  };
+  d.updateFileUi = (refreshList = true) => {
+    const f = fileById(d.fileId);
+    d.fileLabel.textContent = f ? f.name : "Scratch pad";
+    d.fileLabel.classList.toggle("scratch", !f);
+    d.saveBtn.textContent = f ? "Save version" : "Save as file";
+    d.saveBtn.title = f ? "Keep this version for revision (Ctrl+S)" : "Turn this code into a saved file (Ctrl+S)";
+    if (refreshList && d.filesOpen) d.renderFiles();
+  };
+  d.openFile = (id, { focus = true } = {}) => {
+    const f = fileById(id); if (!f) return;
+    d._loading = true; d.fileId = id; filesDb.active = id; d.editor.setValue(f.code); d._loading = false;
+    filesPersistNow(); d.updateFileUi();
+    if (focus) { d.show("script"); d.editor.ta.focus(); }
+  };
+  d.detachFile = () => { if (!d.fileId) return; d.fileId = null; filesDb.active = null; filesPersistNow(); d.updateFileUi(); };
+  d.openScratch = () => {
+    d._loading = true; d.fileId = null; filesDb.active = null; d.editor.setValue(savedCode("scratch", STARTER)); d._loading = false;
+    filesPersistNow(); d.updateFileUi(); d.editor.ta.focus();
+  };
+  d.newFile = async (code = null) => {
+    const name = await askText({ title: "New file", label: "File name (it ends in .py)", value: "practice.py", ok: "Create" });
+    if (name === null) return;
+    const f = filesNew(name, code === null ? "# " + cleanFileName(name) + "\n" : code); if (!f) return;
+    d.openFile(f.id); toast("Created " + f.name);
+  };
+  d.saveVersion = async () => {
+    if (!d.fileId) {
+      const name = await askText({ title: "Save as a file", label: "File name (it ends in .py)", value: "practice.py", ok: "Save" });
+      if (name === null) return;
+      const f = filesNew(name, d.editor.value); if (!f) return;
+      d._loading = true; d.fileId = f.id; filesDb.active = f.id; d._loading = false;
+      filesSnapshot(f.id, "first save"); d.updateFileUi(); toast("Saved as " + f.name);
+      return;
+    }
+    filesSave(d.fileId, d.editor.value); filesPersistNow();
+    toast(filesSnapshot(d.fileId, "saved") ? "Version saved." : "Nothing new to save.");
+    d.updateFileUi();
+  };
+  d.runOpts = () => {
+    const f = fileById(d.fileId);
+    if (!f) return {};
+    if (d.snapT) clearTimeout(d.snapT);
+    filesSave(f.id, d.editor.value); filesSnapshot(f.id, "ran");
+    return { entry: f.name, files: filesBundle(f.id) };
+  };
+  on("run-done", ({ terminal, code, seconds, out }) => {
+    if (terminal === "script" && d.fileId) { filesRecordRun(d.fileId, code, seconds, out); if (d.filesOpen) d.renderFiles(); }
+  });
+  d.setFilesOpen(d.filesOpen);
+  const f = fileById(filesDb.active);
+  if (f) d.openFile(f.id, { focus: false }); else d.updateFileUi(false);
+}
+
+function renderFilesPane(d) {
+  const pane = d.filesPane, list = filesList(), cur = fileById(d.fileId);
+  const row = (f) => el("button", { class: "file-row" + (f.id === d.fileId ? " on" : ""), title: f.name, onclick: () => d.openFile(f.id) },
+    el("span", { class: "fr-name" }, f.name),
+    el("span", { class: "fr-meta" }, `${countLines(f.code)} lines · ${ago(f.updated)}`),
+    el("span", { class: "fr-run " + (f.lastRun ? (f.lastRun.exit === 0 ? "ok" : "bad") : "none"), title: f.lastRun ? (f.lastRun.exit === 0 ? "Last run finished fine" : "Last run had an error or was stopped") : "Never run" }, f.lastRun ? (f.lastRun.exit === 0 ? "OK" : "ERR") : "NEW"));
+  const head = el("div", { class: "files-head" }, el("b", {}, "My files"), el("span", { class: "muted" }, String(list.length)),
+    el("span", { style: "flex:1" }),
+    el("button", { class: "btn small", onclick: () => d.newFile() }, "New"),
+    el("button", { class: "btn alt small", title: "Add .py files from your computer", onclick: () => filesUpload(f => { if (f) d.openFile(f.id); d.updateFileUi(); }) }, "Upload"));
+  const scratch = el("button", { class: "file-row scratchrow" + (!d.fileId ? " on" : ""), onclick: () => d.openScratch() },
+    el("span", { class: "fr-name" }, "Scratch pad"), el("span", { class: "fr-meta" }, "Quick tries, not kept as a file"));
+  const listBox = el("div", { class: "files-list" }, scratch, ...(list.length ? list.map(row) : [el("p", { class: "files-empty" }, "No files yet. Press New, or write some code and press Save as file.")]));
+  const parts = [head, listBox];
+  if (cur) {
+    const notes = el("textarea", { class: "file-notes", rows: "3", placeholder: "Notes for revision: what this file taught you", "aria-label": "Notes for " + cur.name, maxlength: "4000" }, cur.notes || "");
+    notes.addEventListener("input", () => { cur.notes = notes.value; filesPersist(); });
+    const lr = cur.lastRun;
+    parts.push(el("div", { class: "files-cur" },
+      el("div", { class: "fc-title" }, cur.name),
+      el("div", { class: "fc-meta muted" }, `${cur.runs || 0} run${cur.runs === 1 ? "" : "s"}${lr ? ` · last ${lr.exit === 0 ? "ok" : "failed"} ${ago(lr.at)}` : ""} · ${cur.revs.length} version${cur.revs.length === 1 ? "" : "s"}`),
+      el("div", { class: "fc-btns" },
+        el("button", { class: "btn alt small", onclick: async () => { const n = await askText({ title: "Rename file", label: "New name", value: cur.name, ok: "Rename" }); if (n) { filesRename(cur.id, n); d.updateFileUi(); } } }, "Rename"),
+        el("button", { class: "btn alt small", onclick: () => { const c = filesDuplicate(cur.id); if (c) d.openFile(c.id); } }, "Duplicate"),
+        el("button", { class: "btn alt small", onclick: () => filesDownload(cur.id) }, "Download"),
+        el("button", { class: "btn alt small", onclick: () => historyOverlay(cur.id, () => d.openFile(cur.id)) }, "History"),
+        twoStep("Delete", "Sure?", () => { filesDelete(cur.id); d.openScratch(); toast("Deleted " + cur.name); })),
+      notes));
+  }
+  parts.push(el("div", { class: "files-foot" },
+    el("button", { class: "btn ghost small", onclick: filesExportAll }, "Back up all"),
+    el("button", { class: "btn ghost small", onclick: () => filesImportBackup(() => d.updateFileUi()) }, "Restore"),
+    el("a", { class: "btn ghost small", href: "#/files", onclick: () => d.close() }, "Open page")));
+  pane.replaceChildren(...parts);
+}
+
+// ---- the "My files" page: a record of everything saved ---------------------------------------------
+function filesView(main) {
+  const art = el("article", { class: "doc files-page" });
+  art.append(el("header", {},
+    el("div", { class: "eyebrow" }, "Your work"),
+    el("h1", {}, "My files"),
+    el("p", { class: "lead" }, "Files you save from the practice terminal stay in this browser. Open one to keep editing, run it, restore an older version, or download it. Saved files can import each other when you run them.")));
+  const redraw = () => filesView(main);
+  const list = filesList();
+  const runs = list.reduce((n, f) => n + (f.runs || 0), 0), lines = list.reduce((n, f) => n + countLines(f.code), 0);
+  const stat = (k, v) => el("div", { class: "stat" }, el("div", { class: "k" }, k), el("div", { class: "v" }, String(v)));
+  art.append(section("overview", "Overview", [
+    el("div", { class: "stats files-stats" }, stat("Files", list.length), stat("Lines of code", lines), stat("Runs", runs), stat("Versions kept", list.reduce((n, f) => n + f.revs.length, 0))),
+    el("div", { class: "cheat-actions", style: "margin-top:14px" },
+      el("button", { class: "btn", onclick: () => { dock.open("script"); dock.setFilesOpen(true); dock.newFile(); } }, "New file"),
+      el("button", { class: "btn alt", onclick: () => filesUpload(redraw) }, "Upload .py files"),
+      el("button", { class: "btn alt", onclick: filesExportAll }, "Back up all"),
+      el("button", { class: "btn alt", onclick: () => filesImportBackup(redraw) }, "Restore a backup")),
+  ]));
+  const body = list.length
+    ? [dtable(["File", "Lines", "Runs", "Last run", "Edited", "Notes", ""], list.map(f => [
+      el("button", { class: "linkbtn", onclick: () => { dock.open("script"); dock.openFile(f.id); } }, f.name),
+      String(countLines(f.code)), String(f.runs || 0),
+      chip(f.lastRun ? (f.lastRun.exit === 0 ? "OK" : "ERROR") : "NEW"),
+      ago(f.updated),
+      el("span", { class: "muted" }, (f.notes || "").trim().slice(0, 70) || "none"),
+      el("span", { class: "file-actions" },
+        el("button", { class: "btn alt small", onclick: () => { dock.open("script"); dock.openFile(f.id); } }, "Open"),
+        el("button", { class: "btn alt small", onclick: () => filesDownload(f.id) }, "Download"),
+        twoStep("Delete", "Sure?", () => { filesDelete(f.id); if (dock.fileId === f.id) dock.openScratch(); redraw(); toast("Deleted " + f.name); })),
+    ]), ["", "num", "num", "", "", "", ""])]
+    : [el("div", { class: "callout tip" }, el("div", {}, el("p", { style: "margin:0" }, "Nothing saved yet."), el("p", { class: "muted", style: "margin:8px 0 0" }, "Open the practice terminal, write some code and press Ctrl+S to save it as a file. It will show up here with its runs and versions.")))];
+  art.append(section("files", "Saved files", body));
+  art.append(section("tips", "How it works", [dtable(["Action", "How"], [
+    [chip("Save"), "Press Ctrl+S (or Save version) in the terminal. Each save keeps a version you can restore."],
+    [chip("Run"), "Running a file records the result and keeps a version. Other saved files can be imported, like import helper."],
+    [chip("Revise"), "Add notes to a file about what it taught you, then come back to it from this page."],
+    [chip("Backup"), "Files live in this browser only. Use Back up all to download them, and Restore to bring them back."],
+  ], ["", ""])]));
+  main.replaceChildren(docPage(art));
+}
+
+// Ctrl+S inside the practice terminal keeps a version
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "s" && typeof dock !== "undefined" && dock && dock.isOpen()) {
+    e.preventDefault(); dock.saveVersion();
+  }
+});
 // ---- cheat notes page: the PDF and page previews are files in the cheatnotes/ folder ----
 const CHEAT_DIR = "cheatnotes/", CHEAT_PDF = CHEAT_DIR + "FLOWST-cheatnotes.pdf", CHEAT_N = 82, CHEAT_RATIO = 1019 / 720;
 const cheatPage = (i) => CHEAT_DIR + "p" + String(i + 1).padStart(2, "0") + ".webp";
