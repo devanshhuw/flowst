@@ -1278,6 +1278,110 @@ body { overflow-x: clip; }
 }
 
 
+/* ---- roadmap + certificates ---- */
+.brand, .f-left a { display: inline-flex; align-items: center; }
+.hero-logo a { display: inline-flex; }
+.brand:hover .flogo, .f-left a:hover .flogo, .hero-logo a:hover .flogo { filter: brightness(1.15); }
+
+.rd-next { display: flex; align-items: center; gap: 14px; margin: 14px 0 22px; padding: 14px 16px; background: var(--accent-soft); border: 2px solid var(--accent); border-radius: 8px; }
+.rd-pin { display: grid; place-items: center; flex: none; width: 34px; height: 34px; color: var(--accent-text); border: 2px solid var(--accent); border-radius: 6px; }
+.rd-next-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rd-next-t small { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rd-next-t b { font-size: 16px; font-weight: 600; color: var(--fg); overflow-wrap: anywhere; }
+
+.road { display: flex; flex-direction: column; }
+.rd-stage { display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; }
+.rd-mark { position: relative; display: flex; flex-direction: column; align-items: center; }
+.rd-dot { display: grid; place-items: center; flex: none; width: 38px; height: 38px; font: 700 16px/1 var(--font-pixel, var(--font-sans)); color: var(--muted); background: var(--bg-soft, var(--surface)); border: 2px solid var(--line-strong); border-radius: 6px; }
+.rd-line { flex: 1; width: 0; min-height: 24px; margin: 4px 0; border-left: 3px dashed var(--line-strong); }
+.rd-stage.done .rd-dot { color: var(--ok); background: var(--ok-soft); border-color: var(--ok); }
+.rd-stage.done .rd-line { border-left-style: solid; border-left-color: var(--ok); }
+.rd-stage.current .rd-dot { color: var(--accent-text); border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft); }
+.rd-stage.locked .rd-dot { opacity: .6; }
+.rd-body { padding-bottom: 26px; min-width: 0; }
+.rd-stage:last-child .rd-body { padding-bottom: 6px; }
+.rd-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.rd-head h3 { font-size: 1.25rem; }
+.rd-pct { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.rd-stage.done .rd-pct { color: var(--ok); }
+.rd-blurb { margin: 4px 0 12px; font-size: 14.5px; color: var(--muted); }
+.rd-nodes { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+a.rnode { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 14px 15px 13px; color: var(--fg); background: var(--surface); border: 2px solid var(--line); border-radius: 8px; }
+a.rnode:hover { text-decoration: none; border-color: var(--accent); box-shadow: var(--shadow); }
+a.rnode .rn-top { display: flex; align-items: center; gap: 8px; }
+a.rnode .rn-ic { display: grid; place-items: center; width: 24px; height: 24px; color: var(--muted); border: 1.5px solid var(--line-strong); border-radius: 5px; }
+a.rnode .rn-tag { font: 700 12px/1 var(--font-pixel, var(--font-sans)); letter-spacing: .06em; color: var(--muted); }
+a.rnode .rn-cert { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; padding: 2px 7px; font-size: 11px; font-weight: 600; color: var(--accent-text); background: var(--accent-soft); border-radius: 999px; }
+a.rnode .rn-t { font-size: 15.5px; font-weight: 600; line-height: 1.25; }
+a.rnode p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+a.rnode .meter { margin-top: auto; padding-top: 6px; }
+a.rnode.done { border-color: var(--ok); }
+a.rnode.done .rn-ic { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+a.rnode.current { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft); }
+a.rnode.current .rn-ic { color: var(--accent-text); border-color: var(--accent); }
+a.rnode.locked { opacity: .62; }
+.rn-here { position: absolute; top: -10px; right: 10px; padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #1a1400; background: var(--accent); border-radius: 4px; }
+.rd-certlink { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14px; font-weight: 600; }
+
+.cert-banner { display: flex; align-items: center; gap: 14px; margin: 16px 0; padding: 14px 16px; color: var(--fg); background: var(--ok-soft); border: 2px solid var(--ok); border-radius: 8px; }
+.cert-banner > span { display: grid; place-items: center; flex: none; color: var(--ok); }
+.cert-banner > div { flex: 1; min-width: 0; }
+.cert-banner b { display: block; font-size: 15.5px; }
+.cert-banner p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.cert-banner.end { margin-top: 28px; }
+
+.cert-namebox { max-width: 380px; }
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.cert-card { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--surface); border: 2px solid var(--line); border-radius: 8px; }
+.cert-card h3 { font-size: 1.05rem; margin-top: 4px; }
+.cert-card p { margin: 0; font-size: 13.5px; }
+.cert-card .row { margin-top: auto; padding-top: 6px; flex-wrap: wrap; }
+.cert-card.earned { border-color: var(--accent); }
+.cert-card.grand { border-color: var(--ok); }
+.cert-thumb { display: block; width: 100%; padding: 0; line-height: 0; background: none; border: 2px solid var(--line-strong); border-radius: 4px; cursor: pointer; overflow: hidden; }
+.cert-thumb:hover { border-color: var(--accent); }
+.cert-thumb svg, .cert-preview svg { display: block; width: 100%; height: auto; }
+.cert-ghost { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; aspect-ratio: 1000 / 707; font-size: 13px; font-weight: 600; color: var(--muted); border: 2px dashed var(--line-strong); border-radius: 4px; background: repeating-linear-gradient(135deg, transparent 0 10px, var(--accent-soft) 10px 20px); }
+.cert-card.locked .meter { padding-top: 2px; }
+
+.modal.cert-modal { width: min(880px, 100%); max-height: calc(100vh - 6vh - 16px); padding: 12px; }
+.overlay:has(.cert-modal) { padding-top: 4vh; padding-bottom: 12px; }
+.cert-fresh { display: inline-flex; align-items: center; gap: 6px; margin: 6px 12px 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ok); }
+.cert-sub { margin: 0 12px 10px; font-size: 14px; }
+.cert-modal .cert-preview { margin: 6px 0 12px; border: 2px solid var(--line-strong); border-radius: 4px; line-height: 0; }
+.cert-namerow { display: flex; align-items: center; gap: 10px; margin: 0 4px 12px; }
+.cert-namerow label { flex: none; font-size: 13px; font-weight: 600; color: var(--muted); }
+.cert-namerow input { flex: 1; min-width: 0; max-width: 340px; }
+.cert-actions { flex-wrap: wrap; padding: 0 4px 4px; }
+
+#cert-print { display: none; }
+@media print {
+  body.print-cert > *:not(#cert-print) { display: none !important; }
+  body.print-cert { background: #10101a !important; }
+  body.print-cert #cert-print { display: block !important; position: fixed; inset: 0; }
+  body.print-cert #cert-print svg { width: 100vw; height: auto; max-height: 100vh; }
+  @page { size: A4 landscape; margin: 0; }
+}
+
+@media (max-width: 640px) {
+  .rd-stage { grid-template-columns: 34px 1fr; gap: 0 10px; }
+  .rd-dot { width: 32px; height: 32px; font-size: 14px; }
+  .rd-nodes { grid-template-columns: 1fr; }
+  .rd-next, .cert-banner { flex-wrap: wrap; }
+  .rd-next .btn, .cert-banner .btn { width: 100%; justify-content: center; }
+  .cert-namerow { flex-direction: column; align-items: stretch; }
+  .cert-namerow input { max-width: none; }
+  .cert-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 360px) {
+  .search-btn { flex: none; width: 40px; max-width: 40px; padding: 0; justify-content: center; margin-left: auto; }
+  .search-btn span, .search-btn kbd { display: none; }
+  .brand .flogo { height: 20px; }
+}
+@media (pointer: coarse) { .rd-certlink { min-height: 44px; } }
+
+
 /* ---- cheat notes page ---- */
 .cheat-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .cheat-actions .btn { text-decoration: none; display: inline-flex; align-items: center; }
@@ -12142,6 +12246,8 @@ const P = {
   flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   dot: '<circle cx="12" cy="12" r="3.5"/>',
   hash: '<path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/>',
+  download: '<path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/>',
+  print: '<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="1"/><path d="M7 14h10v6H7z"/>',
   folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
 };
 
@@ -13662,7 +13768,7 @@ function homeView(main) {
   const art = el("article", { class: "doc" });
 
   art.append(el("header", {},
-    el("div", { class: "hero-logo", html: flowstLogo(64) }),
+    el("div", { class: "hero-logo", html: `<a href="https://github.com/devanshhuw/flowst" target="_blank" rel="noopener" title="FLOWST on GitHub (opens in a new tab)" aria-label="FLOWST on GitHub, opens in a new tab">${flowstLogo(64)}</a>` }),
     el("div", { class: "eyebrow" }, "Python, from zero to advanced"),
     el("h1", {}, "Learn Python by writing it"),
     el("p", { class: "lead" }, `${chapters.length} chapters, ${state.meta.projects.length} projects and a real Python terminal on every page. Each chapter explains new terms in plain English, shows the shortest possible example, then checks your own code with hidden tests.`),
@@ -13676,6 +13782,9 @@ function homeView(main) {
       el("div", { class: "stat" }, el("div", { class: "k", html: `${icon("flame", 14)} Streak` }), el("div", { class: "v" }, String(stats.streak.count), el("small", {}, ` day${stats.streak.count === 1 ? "" : "s"}`))),
       el("div", { class: "stat" }, el("div", { class: "k", html: `${icon("book", 14)} Chapters` }), el("div", { class: "v" }, String(done), el("small", {}, ` / ${chapters.length}`))),
       el("div", { class: "stat" }, el("div", { class: "k", html: `${icon("flag", 14)} Projects` }), el("div", { class: "v" }, String(projDone), el("small", {}, ` / ${state.meta.projects.length}`))))));
+
+  { const b = certCourseBanner(); if (b) art.append(b); }
+  art.append(roadmapSection());
 
   art.append(section("path", "How each chapter works", [
     el("ol", { class: "steps" },
@@ -13726,6 +13835,7 @@ function resetButton() {
   const btn = el("button", { class: "btn danger small" }, "Reset all progress");
   btn.addEventListener("click", async () => {
     if (!armed) { armed = true; btn.textContent = "Click again to erase everything"; setTimeout(() => { armed = false; btn.textContent = "Reset all progress"; }, 4000); return; }
+    try { localStorage.removeItem(CERT_KEY); } catch { /* storage disabled */ }
     await api.post("/api/progress/reset", { confirm: true });
     location.hash = "#/"; location.reload();
   });
@@ -13863,6 +13973,7 @@ function activeTab(hash = location.hash) {
   if (/^#\/projects?(\/|$)/.test(hash)) return "projects";
   if (hash === "#/glossary") return "glossary";
   if (hash === "#/files") return "files";
+  if (hash === "#/certificates") return "certificates";
   if (hash === "#/pets") return "pets";
   if (hash === "#/cheatnotes") return "cheatnotes";
   if (hash === "#/mode") return "";
@@ -13876,7 +13987,7 @@ function buildTopbar() {
   const tabLink = (id, href, label) => el("a", { class: "tab" + (tab === id ? " active" : ""), href }, label);
   $("#topbar").replaceChildren(
     el("button", { class: "icon-btn", id: "navtoggle", "aria-label": "Toggle course navigation", onclick: toggleNav, html: icon("menu", 20) }),
-    el("a", { class: "brand", href: "#/", "aria-label": "FLOWST home", html: flowstLogo(26) }),
+    el("a", { class: "brand", href: "https://github.com/devanshhuw/flowst", target: "_blank", rel: "noopener", title: "FLOWST on GitHub (opens in a new tab)", "aria-label": "FLOWST on GitHub, opens in a new tab", html: flowstLogo(26) }),
     el("nav", { class: "tabs", "aria-label": "Main" },
       tabLink("learn", "#/", "Learn"), tabLink("projects", "#/projects", "Projects"),
       tabLink("glossary", "#/glossary", "Glossary"), tabLink("playground", "#/playground", "Playground"), tabLink("pets", "#/pets", "Pets"), tabLink("cheatnotes", "#/cheatnotes", "Notes")),
@@ -13926,6 +14037,7 @@ function buildSidebar(activeHash = location.hash) {
     navItem({ href: "#/glossary", label: "Glossary", active: activeHash === "#/glossary" }),
     navItem({ href: "#/playground", label: "Playground", active: activeHash === "#/playground" }),
     navItem({ href: "#/files", label: "My files", active: activeHash === "#/files" }),
+    navItem({ href: "#/certificates", label: "Certificates", active: activeHash === "#/certificates" }),
     navItem({ href: "#/pets", label: "Pets", active: activeHash === "#/pets" }),
     navItem({ href: "#/cheatnotes", label: "Cheat notes", active: activeHash === "#/cheatnotes" }),
     navItem({ href: "#/mode", label: "Mode: " + (state.meta.mode ? state.meta.mode.toUpperCase() : "choose"), active: activeHash === "#/mode" }));
@@ -13984,6 +14096,7 @@ async function route() {
   try {
     if ((m = /^#\/chapter\/(\d+)$/.exec(hash))) {
       await chapterView(main, Number(m[1]));
+      if (Number(m[1]) === state.meta.chapters[state.meta.chapters.length - 1].id) main.querySelector("article.doc")?.append(certEndBlock());
       const c = state.meta.chapters.find(x => x.id === Number(m[1]));
       if (c) title = c.title;
       api.post("/api/progress/last", { kind: "chapter", id: m[1] }).catch(() => {});
@@ -13996,6 +14109,7 @@ async function route() {
       state.progress.last = { kind: "project", id: m[1] };
     } else if (hash === "#/projects") { projectsView(main); title = "Projects"; }
     else if (hash === "#/files") { filesView(main); title = "My files"; }
+    else if (hash === "#/certificates") { certificatesView(main); title = "Certificates"; }
     else if (hash === "#/pets") { petsView(main); title = "Pets"; }
     else if (hash === "#/cheatnotes") { cheatView(main); title = "Cheat notes"; }
     else if (hash === "#/glossary") { await glossaryView(main); title = "Glossary"; }
@@ -14107,9 +14221,9 @@ function buildFooter() {
       onclick: async () => { if (chosen === k) return; await setMode(k); toast(`${MODES[k].name} mode is on: ${MODES[k].short}.`); route(); },
     }, MODES[k].name)));
   $("#footer").replaceChildren(
-    el("div", { class: "f-left", html: `<span>${flowstLogo(14)}</span>` }),
+    el("div", { class: "f-left", html: `<a href="https://github.com/devanshhuw/flowst" target="_blank" rel="noopener" title="FLOWST on GitHub (opens in a new tab)" aria-label="FLOWST on GitHub, opens in a new tab">${flowstLogo(14)}</a>` }),
     el("div", { class: "f-mode" }, el("span", { class: "f-dim" }, chosen ? "Mode" : "Choose a mode"), seg, el("span", { class: "f-dim f-count" }, `${open} of ${total} chapters open`)),
-    el("nav", { class: "f-right", "aria-label": "Footer" }, el("a", { href: "#/mode" }, "Choose mode"), el("a", { href: "#/projects" }, "Projects"), el("a", { href: "#/glossary" }, "Glossary"), el("a", { href: "#/files" }, "My files"), el("a", { href: "#/pets" }, "Pets"), el("a", { href: "#/cheatnotes" }, "Cheat notes"), el("button", { class: "linkbtn", onclick: settingsOverlay }, "Settings"), el("button", { class: "linkbtn", onclick: shortcutsOverlay }, "Shortcuts")));
+    el("nav", { class: "f-right", "aria-label": "Footer" }, el("a", { href: "#/mode" }, "Choose mode"), el("a", { href: "#/projects" }, "Projects"), el("a", { href: "#/glossary" }, "Glossary"), el("a", { href: "#/files" }, "My files"), el("a", { href: "#/certificates" }, "Certificates"), el("a", { href: "#/pets" }, "Pets"), el("a", { href: "#/cheatnotes" }, "Cheat notes"), el("button", { class: "linkbtn", onclick: settingsOverlay }, "Settings"), el("button", { class: "linkbtn", onclick: shortcutsOverlay }, "Shortcuts")));
 }
 
 // ---- pixel pets -------------------------------------------------------------------------------
@@ -15781,6 +15895,405 @@ document.addEventListener("keydown", e => {
     e.preventDefault(); dock.saveVersion();
   }
 });
+// ---- road.js: roadmap / skill tree and certificates ----------------------------------------------
+const REPO_URL = "https://github.com/devanshhuw/flowst";
+
+// ---- roadmap ----------------------------------------------------------------------------------
+const ROAD_STAGES = [
+  { key: "beginner", num: 1, name: "Beginner", tracks: ["BOOT", "CORE"], blurb: "Write your first programs, then learn the data types and functions everything else is built on." },
+  { key: "intermediate", num: 2, name: "Intermediate", tracks: ["BUILD", "OOP", "PRO"], blurb: "Handle errors and files, design with classes, then pick up the tools professionals use." },
+  { key: "projects", num: 3, name: "Projects", tracks: [], blurb: "Put it all together. Projects open as you finish the chapters they need, so you can start building early." },
+];
+
+function nextChapterEntry() {
+  return state.meta.chapters.find(c => isUnlocked(c.id) && !isDone(c.id)) || null;
+}
+function nextProjectEntry() {
+  const open = new Set(state.progress.projects_unlocked);
+  return state.meta.projects.find(p => open.has(p.slug) && projectStatus(p.slug) !== "completed" && projectStatus(p.slug) !== "gave_up") || null;
+}
+
+function roadModel() {
+  const chapters = state.meta.chapters, projects = state.meta.projects;
+  const cur = nextChapterEntry();
+  const openSlugs = new Set(state.progress.projects_unlocked);
+  const trackNode = t => {
+    const list = chapters.filter(c => c.track === t);
+    const n = list.filter(c => isDone(c.id)).length;
+    const target = list.find(c => isUnlocked(c.id) && !isDone(c.id)) || list[0];
+    const anyOpen = list.some(c => isUnlocked(c.id));
+    const info = TRACK_INFO[t] || [t, ""];
+    let status = n === list.length ? "done" : !anyOpen ? "locked" : (cur && cur.track === t) ? "current" : "open";
+    return { id: t, title: info[0], tag: t, desc: info[1], n, total: list.length, status, href: `#/chapter/${target.id}`,
+      meta: `Chapters ${list[0].id} to ${list[list.length - 1].id}`, noun: "chapters", cert: !!certEarned(t) };
+  };
+  const stages = ROAD_STAGES.map(st => {
+    let nodes;
+    if (st.key === "projects") {
+      let currentSet = false;
+      nodes = [1, 2, 3, 4, 5].map(level => {
+        const items = projects.filter(p => p.level === level);
+        if (!items.length) return null;
+        const n = items.filter(p => projectStatus(p.slug) === "completed").length;
+        const firstOpen = items.find(p => openSlugs.has(p.slug) && projectStatus(p.slug) !== "completed");
+        const anyOpen = items.some(p => openSlugs.has(p.slug));
+        let status = n === items.length ? "done" : !anyOpen ? "locked" : "open";
+        if (status === "open" && !cur && !currentSet) { status = "current"; currentSet = true; }
+        return { id: "L" + level, title: `Level ${level}`, tag: `L${level}`, desc: `Starts with ${items[0].title}${items.length > 1 ? ` and ${items.length - 1} more` : ""}.`,
+          n, total: items.length, status, href: firstOpen ? `#/project/${firstOpen.slug}` : "#/projects", meta: `${items.length} project${items.length === 1 ? "" : "s"}`, noun: "projects" };
+      }).filter(Boolean);
+    } else nodes = st.tracks.filter(t => chapters.some(c => c.track === t)).map(trackNode);
+    const n = nodes.reduce((a, x) => a + x.n, 0), total = nodes.reduce((a, x) => a + x.total, 0);
+    const status = total && n === total ? "done" : nodes.some(x => x.status === "current") ? "current" : nodes.every(x => x.status === "locked") ? "locked" : "open";
+    return { ...st, nodes, n, total, status };
+  });
+  return { stages, cur };
+}
+
+function roadNextCard(model) {
+  const chapters = state.meta.chapters;
+  const doneCount = chapters.filter(c => isDone(c.id)).length;
+  const cur = model.cur;
+  let label = "Next up", title, href, btn;
+  if (cur) {
+    title = `Chapter ${cur.id}: ${cur.title}`;
+    href = `#/chapter/${cur.id}`;
+    btn = doneCount === 0 ? "Start chapter 1" : "Continue";
+    if (doneCount === 0) label = "Start here";
+  } else {
+    const p = nextProjectEntry();
+    if (p) { label = "All chapters done. Next up"; title = `Project: ${p.title}`; href = `#/project/${p.slug}`; btn = "Open project"; }
+    else { label = "You did it"; title = "Every chapter and project is complete."; href = "#/certificates"; btn = "See your certificates"; }
+  }
+  return el("div", { class: "rd-next" },
+    el("span", { class: "rd-pin", html: icon("flag", 16) }),
+    el("div", { class: "rd-next-t" }, el("small", {}, label), el("b", {}, title)),
+    el("a", { class: "btn", href, html: `${btn} ${icon("arrow-right", 15)}` }));
+}
+
+function roadmapSection() {
+  const model = roadModel();
+  const wrap = el("div", { class: "road", role: "list" });
+  const statusText = { done: "Complete", current: "You are here", open: "Open", locked: "Locked" };
+  model.stages.forEach((st, i) => {
+    const pct = st.total ? Math.round(100 * st.n / st.total) : 0;
+    const nodes = el("div", { class: "rd-nodes" }, st.nodes.map(nd => {
+      const bar = Math.round(100 * nd.n / nd.total);
+      const ic = nd.status === "done" ? icon("check", 14) : nd.status === "locked" ? icon("lock", 13) : nd.status === "current" ? icon("flag", 14) : icon("dot", 14);
+      return el("a", { class: `rnode ${nd.status}`, href: nd.href, role: "listitem",
+        "aria-label": `${nd.title}: ${nd.n} of ${nd.total} ${nd.noun} complete. ${statusText[nd.status]}.` },
+        el("div", { class: "rn-top" }, el("span", { class: "rn-ic", html: ic }), el("span", { class: "rn-tag" }, nd.tag),
+          nd.cert ? el("span", { class: "rn-cert", title: "Certificate earned", html: `${icon("star", 12)} Certificate` }) : null),
+        el("b", { class: "rn-t" }, nd.title),
+        el("p", {}, nd.desc),
+        el("div", { class: "meter" }, el("div", { class: "bar" }, el("i", { style: `width:${bar}%` })),
+          el("small", {}, `${nd.n} of ${nd.total} ${nd.noun} · ${nd.meta}`)),
+        nd.status === "current" ? el("span", { class: "rn-here" }, "You are here") : null);
+    }));
+    wrap.append(el("div", { class: `rd-stage ${st.status}`, role: "listitem" },
+      el("div", { class: "rd-mark" }, el("span", { class: "rd-dot", html: st.status === "done" ? icon("check", 16) : String(st.num) }), i < model.stages.length - 1 ? el("span", { class: "rd-line" }) : null),
+      el("div", { class: "rd-body" },
+        el("div", { class: "rd-head" }, el("h3", {}, `Stage ${st.num}: ${st.name}`), el("span", { class: "rd-pct" }, `${pct}%`)),
+        el("p", { class: "rd-blurb" }, st.blurb),
+        nodes)));
+  });
+  const earned = certDefs().filter(d => d.complete).length, all = certDefs().length;
+  return section("roadmap", "Your roadmap", [
+    el("p", {}, "Three stages, in order. The highlighted step is where you are, and each finished track earns a certificate."),
+    roadNextCard(model), wrap,
+    el("a", { class: "rd-certlink", href: "#/certificates", html: `${icon("star", 14)} Certificates: ${earned} of ${all} earned ${icon("arrow-right", 14)}` })]);
+}
+
+// ---- certificates -------------------------------------------------------------------------------
+const CERT_KEY = "flowst:certs:v1";
+const CERT_TRACK = {
+  BOOT: { name: "Python Starter", title: "PYTHON STARTER", line: "Print, variables, numbers, text, input, decisions and loops" },
+  CORE: { name: "Core Toolkit", title: "CORE TOOLKIT", line: "Lists, tuples, sets, dictionaries, functions and scope" },
+  BUILD: { name: "Real World Builder", title: "REAL WORLD BUILDER", line: "Errors, files, JSON, modules, generators and decorators" },
+  OOP: { name: "Object Oriented Python", title: "OBJECT ORIENTED PYTHON", line: "Classes, inheritance, dunder methods and dataclasses" },
+  PRO: { name: "Professional Python", title: "PROFESSIONAL PYTHON", line: "Typing, regex, testing, concurrency, databases and packaging" },
+};
+
+function certRead() {
+  try {
+    const v = JSON.parse(localStorage.getItem(CERT_KEY));
+    if (v && typeof v === "object") return { name: String(v.name || "").slice(0, 40), earned: v.earned && typeof v.earned === "object" ? v.earned : {} };
+  } catch { /* storage disabled or corrupt */ }
+  return { name: "", earned: {} };
+}
+function certWrite(s) { try { localStorage.setItem(CERT_KEY, JSON.stringify(s)); } catch { /* storage disabled */ } }
+const certEarned = id => !!certRead().earned[id];
+
+function certDefs() {
+  const ch = state.meta.chapters, pr = state.meta.projects;
+  const defs = state.meta.tracks.map(t => {
+    const list = ch.filter(c => c.track === t), n = list.filter(c => isDone(c.id)).length;
+    const info = CERT_TRACK[t] || { name: t, title: t, line: "" };
+    return { id: t, name: info.name, title: info.title, line: info.line, noun: "chapters", n, total: list.length, complete: !!list.length && n === list.length,
+      range: `Chapters ${list[0].id} to ${list[list.length - 1].id}`, href: `#/chapter/${(list.find(c => isUnlocked(c.id) && !isDone(c.id)) || list[0]).id}` };
+  });
+  const nAll = ch.filter(c => isDone(c.id)).length;
+  defs.push({ id: "COURSE", name: "Python, zero to advanced", title: "PYTHON ZERO TO ADVANCED", line: `All ${ch.length} chapters finished`, noun: "chapters", n: nAll, total: ch.length,
+    complete: nAll === ch.length, range: `All ${ch.length} chapters`, href: resumeTarget(), grand: true });
+  const nPr = pr.filter(p => projectStatus(p.slug) === "completed").length;
+  defs.push({ id: "PROJECTS", name: "Project Builder", title: "PROJECT BUILDER", line: `${pr.length} projects built and passed`, noun: "projects", n: nPr, total: pr.length,
+    complete: !!pr.length && nPr === pr.length, range: `All ${pr.length} projects`, href: "#/projects" });
+  return defs;
+}
+
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+
+/** Record which certificates are earned. Never announces; see certAnnounce. */
+function certSync() {
+  if (!state.meta || !state.progress) return;
+  const s = certRead();
+  let changed = false;
+  for (const d of certDefs()) {
+    if (d.complete && !s.earned[d.id]) { s.earned[d.id] = { d: todayISO(), seen: false }; changed = true; }
+    else if (!d.complete && s.earned[d.id]) { delete s.earned[d.id]; changed = true; }
+  }
+  if (changed) certWrite(s);
+}
+
+let certTimer = null;
+function certAnnounce() {
+  if (!state.meta || !state.progress) return;
+  const s = certRead();
+  const fresh = certDefs().filter(d => s.earned[d.id] && !s.earned[d.id].seen);
+  if (!fresh.length) return;
+  fresh.forEach(d => { s.earned[d.id].seen = true; });
+  certWrite(s);
+  const grand = fresh.find(d => d.id === "COURSE");
+  const one = grand || (fresh.length === 1 ? fresh[0] : null);
+  if (one && !overlayOpen()) { certModal(one, true, fresh.length - 1); return; }
+  toast(fresh.length === 1 ? `Certificate earned: ${fresh[0].name}. Open Certificates to download it.` : `${fresh.length} certificates earned. Open Certificates to download them.`);
+}
+function certAnnounceSoon(ms) { clearTimeout(certTimer); certTimer = setTimeout(certAnnounce, ms); }
+
+// 5x7 pixel font, shared with the logo style so certificates look the same everywhere and export as images.
+const CERT_FONT = {
+  A: "01110,10001,10001,11111,10001,10001,10001", B: "11110,10001,10001,11110,10001,10001,11110", C: "01110,10001,10000,10000,10000,10001,01110",
+  D: "11110,10001,10001,10001,10001,10001,11110", E: "11111,10000,10000,11110,10000,10000,11111", F: "11111,10000,10000,11110,10000,10000,10000",
+  G: "01110,10001,10000,10111,10001,10001,01111", H: "10001,10001,10001,11111,10001,10001,10001", I: "01110,00100,00100,00100,00100,00100,01110",
+  J: "00111,00010,00010,00010,00010,10010,01100", K: "10001,10010,10100,11000,10100,10010,10001", L: "10000,10000,10000,10000,10000,10000,11111",
+  M: "10001,11011,10101,10101,10001,10001,10001", N: "10001,11001,10101,10011,10001,10001,10001", O: "01110,10001,10001,10001,10001,10001,01110",
+  P: "11110,10001,10001,11110,10000,10000,10000", Q: "01110,10001,10001,10001,10101,10010,01101", R: "11110,10001,10001,11110,10100,10010,10001",
+  S: "01111,10000,10000,01110,00001,00001,11110", T: "11111,00100,00100,00100,00100,00100,00100", U: "10001,10001,10001,10001,10001,10001,01110",
+  V: "10001,10001,10001,10001,10001,01010,00100", W: "10001,10001,10001,10101,10101,11011,10001", X: "10001,10001,01010,00100,01010,10001,10001",
+  Y: "10001,10001,01010,00100,00100,00100,00100", Z: "11111,00001,00010,00100,01000,10000,11111",
+  0: "01110,10001,10011,10101,11001,10001,01110", 1: "00100,01100,00100,00100,00100,00100,01110", 2: "01110,10001,00001,00010,00100,01000,11111",
+  3: "11110,00001,00001,01110,00001,00001,11110", 4: "00010,00110,01010,10010,11111,00010,00010", 5: "11111,10000,11110,00001,00001,10001,01110",
+  6: "00110,01000,10000,11110,10001,10001,01110", 7: "11111,00001,00010,00100,01000,01000,01000", 8: "01110,10001,10001,01110,10001,10001,01110",
+  9: "01110,10001,10001,01111,00001,00010,01100",
+  ".": "00000,00000,00000,00000,00000,01100,01100", "-": "00000,00000,00000,11111,00000,00000,00000", ",": "00000,00000,00000,00000,01100,00100,01000",
+  ":": "00000,01100,01100,00000,01100,01100,00000", "'": "00100,00100,01000,00000,00000,00000,00000", " ": "00000,00000,00000,00000,00000,00000,00000",
+};
+const certCanPixel = str => [...str.toUpperCase()].every(ch => CERT_FONT[ch]);
+function pxUnits(str) { return [...str.toUpperCase()].reduce((a, ch) => a + (ch === " " ? 3 : 5) + 1, -1); }
+function pxPathData(str) {
+  let x = 0, d = "";
+  for (const ch of str.toUpperCase()) {
+    const g = (CERT_FONT[ch] || CERT_FONT[" "]).split(","), w = ch === " " ? 3 : 5;
+    g.forEach((row, y) => {
+      let i = 0;
+      while (i < w) {
+        if (row[i] !== "1") { i++; continue; }
+        let run = 1; while (i + run < w && row[i + run] === "1") run++;
+        d += `M${x + i} ${y}h${run}v1h-${run}z`; i += run;
+      }
+    });
+    x += w + 1;
+  }
+  return d;
+}
+/** Pixel text as SVG: a drop shadow path then the fill path, centred or aligned on (x, y = top). */
+function pxText(str, cell, x, y, fill, shadow, anchor = "middle") {
+  const w = pxUnits(str) * cell, x0 = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x;
+  const d = pxPathData(str), sh = cell * 0.5;
+  return (shadow ? `<path d="${d}" transform="translate(${(x0 + sh).toFixed(2)} ${(y + sh).toFixed(2)}) scale(${cell})" fill="${shadow}"/>` : "")
+    + `<path d="${d}" transform="translate(${x0.toFixed(2)} ${y.toFixed(2)}) scale(${cell})" fill="${fill}"/>`;
+}
+const svgEsc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const CERT_MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+function certDateText(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  return m ? `${m[3]} ${CERT_MONTHS[Number(m[2]) - 1] || "???"} ${m[1]}` : "";
+}
+function certId(name, id, iso) {
+  let h = 0x811c9dc5;
+  for (const ch of `${name}|${id}|${iso}`) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  const s = h.toString(36).toUpperCase().padStart(8, "0").slice(-8);
+  return `FLW-${s.slice(0, 4)}-${s.slice(4)}`;
+}
+
+const CERT_STAR = ["....#....", "...###...", "...###...", "#########", ".#######.", "..#####..", "..#####..", ".###.###.", ".##...##.", "##.....##"];
+
+/** The certificate as one self-contained SVG string (also used for the PNG export and printing). */
+function certSvg(def, name, iso, standalone = false) {
+  const gold = "#ffd23f", goldD = "#8a5a00", cyan = "#5ad1ff", cyanD = "#0b3a52", dim = "#8d8aa0", soft = "#c9c9e6";
+  const shown = (name || "").trim();
+  const parts = [];
+  parts.push(`<rect width="1000" height="707" fill="#10101a"/>`);
+  for (let i = 0; i < 46; i++) {   // faint pixel stars, deterministic so every render matches
+    const sx = 60 + ((i * 197) % 880), sy = 60 + ((i * 331) % 590), big = i % 5 === 0;
+    parts.push(`<rect x="${sx}" y="${sy}" width="${big ? 6 : 4}" height="${big ? 6 : 4}" fill="#ffffff" opacity="${big ? 0.1 : 0.06}"/>`);
+  }
+  parts.push(`<rect x="24" y="24" width="952" height="659" fill="none" stroke="${gold}" stroke-width="6"/>`);
+  parts.push(`<rect x="42" y="42" width="916" height="623" fill="none" stroke="#3a3a52" stroke-width="2"/>`);
+  for (const [cx, cy] of [[16, 16], [968, 16], [16, 675], [968, 675]]) parts.push(`<rect x="${cx}" y="${cy}" width="16" height="16" fill="${gold}"/>`);
+  // logo
+  const logo = flowstLogo(52), lw = parseFloat((/ width="([\d.]+)"/.exec(logo) || [0, 200])[1]);
+  parts.push(logo.replace(/ height="[\d.]+" width="[\d.]+"/, ` x="${(500 - lw / 2).toFixed(1)}" y="68" height="52" width="${lw}"`));
+  parts.push(pxText("CERTIFICATE", 9, 500, 150, gold, goldD));
+  parts.push(pxText("OF ACHIEVEMENT", 4, 500, 232, soft, null));
+  parts.push(pxText("THIS CERTIFIES THAT", 3, 500, 292, dim, null));
+  // name
+  const nameY = 330;
+  if (!shown) parts.push(pxText("YOUR NAME HERE", 7, 500, nameY, "#4a4a62", null));
+  else if (certCanPixel(shown)) {
+    const cell = Math.min(9, 800 / pxUnits(shown));
+    parts.push(pxText(shown, cell, 500, nameY + (9 - cell) * 3.5, "#ffffff", "#3a3a52"));
+  } else {
+    const fs = Math.min(64, Math.floor(1500 / Math.max(shown.length, 1)));
+    parts.push(`<text x="500" y="${nameY + 52}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="${fs}" fill="#ffffff">${svgEsc(shown)}</text>`);
+  }
+  parts.push(`<rect x="170" y="${nameY + 78}" width="660" height="4" fill="${gold}"/>`);
+  parts.push(pxText("HAS COMPLETED", 3, 500, 440, dim, null));
+  const tcell = Math.min(6, 780 / pxUnits(def.title));
+  parts.push(pxText(def.title, tcell, 500, 476 + (6 - tcell) * 3.5, cyan, cyanD));
+  parts.push(`<text x="500" y="570" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" fill="${soft}">${svgEsc(def.line)}</text>`);
+  // footer: date, badge, id
+  parts.push(pxText("AWARDED", 3, 96, 590, dim, null, "start"));
+  parts.push(pxText(certDateText(iso) || "TODAY", 4, 96, 620, "#ffffff", null, "start"));
+  parts.push(pxText("CERTIFICATE ID", 3, 904, 590, dim, null, "end"));
+  parts.push(pxText(certId(shown, def.id, iso), 4, 904, 620, "#ffffff", null, "end"));
+  const star = CERT_STAR.map((row, y) => { let d = "", i = 0; while (i < row.length) { if (row[i] !== "#") { i++; continue; } let r = 1; while (i + r < row.length && row[i + r] === "#") r++; d += `M${i} ${y}h${r}v1h-${r}z`; i += r; } return d; }).join("");
+  parts.push(`<path d="${star}" transform="translate(477.5 586) scale(5)" fill="${goldD}" opacity=".9"/><path d="${star}" transform="translate(475 583.5) scale(5)" fill="${gold}"/>`);
+  parts.push(`<text x="500" y="652" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="${dim}">${svgEsc(REPO_URL.replace("https://", ""))}</text>`);
+  const attrs = standalone ? ` xmlns="http://www.w3.org/2000/svg" width="2000" height="1414"` : ` class="cert-svg" role="img" aria-label="${svgEsc(`Certificate: ${def.name}${shown ? ` for ${shown}` : ""}`)}"`;
+  return `<svg viewBox="0 0 1000 707"${attrs} shape-rendering="crispEdges">${parts.join("")}</svg>`;
+}
+
+function certDownload(def) {
+  const s = certRead(), rec = s.earned[def.id];
+  if (!rec) return;
+  const svg = certSvg(def, s.name, rec.d, true);
+  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = 2000; c.height = 1414;
+    const g = c.getContext("2d"); g.drawImage(img, 0, 0, 2000, 1414);
+    URL.revokeObjectURL(url);
+    c.toBlob(b => {
+      if (!b) { toast("Could not make the image. Use Print and choose Save as PDF.", "err"); return; }
+      const a = el("a", { href: URL.createObjectURL(b), download: `FLOWST-certificate-${def.id.toLowerCase()}.png` });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toast("Certificate saved as an image.");
+    }, "image/png");
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast("Could not make the image. Use Print and choose Save as PDF.", "err"); };
+  img.src = url;
+}
+
+function certPrint(def) {
+  const s = certRead(), rec = s.earned[def.id];
+  if (!rec) return;
+  const box = el("div", { id: "cert-print", html: certSvg(def, s.name, rec.d) });
+  document.body.append(box);
+  document.body.classList.add("print-cert");
+  const cleanup = () => { document.body.classList.remove("print-cert"); box.remove(); window.removeEventListener("afterprint", cleanup); };
+  window.addEventListener("afterprint", cleanup);
+  setTimeout(() => { try { window.print(); } catch { cleanup(); } }, 60);
+  setTimeout(() => { if (document.body.classList.contains("print-cert")) cleanup(); }, 60000);
+}
+
+function certNameField(onChange) {
+  const input = el("input", { class: "filter cert-name", id: "cert-name", type: "text", maxlength: "40", placeholder: "Your name", autocomplete: "name", "aria-label": "Name on your certificates", value: certRead().name });
+  input.addEventListener("input", debounce(() => { const s = certRead(); s.name = input.value.trim().slice(0, 40); certWrite(s); onChange && onChange(); }, 150));
+  return input;
+}
+
+function certModal(def, fresh = false, extra = 0) {
+  const s = certRead(), rec = s.earned[def.id];
+  if (!rec) return;
+  const preview = el("div", { class: "cert-preview" });
+  const draw = () => { const cur = certRead(); preview.innerHTML = certSvg(def, cur.name, (cur.earned[def.id] || rec).d); };
+  draw();
+  const input = certNameField(draw);
+  const need = fn => () => { if (!certRead().name) { toast("Type your name first so it appears on the certificate."); input.focus(); return; } fn(def); };
+  const head = fresh
+    ? [el("div", { class: "cert-fresh", html: `${icon("star", 16)} ${def.id === "COURSE" ? "You finished the Python course" : "Certificate earned"}` }),
+      el("h3", {}, def.id === "COURSE" ? "Congratulations. That is all 60 chapters." : `You completed ${def.name}.`),
+      el("p", { class: "muted cert-sub" }, extra > 0 ? `Plus ${extra} more certificate${extra === 1 ? "" : "s"} waiting on the Certificates page.` : "Add your name, then save it or print it.")]
+    : [el("h3", {}, def.name)];
+  openModal([...head, preview,
+    el("div", { class: "cert-namerow" }, el("label", { for: "cert-name" }, "Name on certificate"), input),
+    el("div", { class: "row cert-actions" },
+      el("button", { class: "btn", onclick: need(certDownload), html: `${icon("download", 15)} Download image` }),
+      el("button", { class: "btn alt", onclick: need(certPrint), html: `${icon("print", 15)} Print or save PDF` }),
+      el("a", { class: "btn ghost", href: "#/certificates", onclick: closeOverlay }, "All certificates"),
+      el("button", { class: "btn ghost", onclick: closeOverlay }, "Close"))]);
+  const modal = overlay().querySelector(".modal"); if (modal) modal.classList.add("cert-modal");
+}
+
+function certCard(def) {
+  const rec = certRead().earned[def.id], pct = Math.round(100 * def.n / def.total);
+  if (!rec) {
+    return el("div", { class: "cert-card locked" },
+      el("div", { class: "cert-ghost", html: `${icon("lock", 26)}<span>Locked</span>` }),
+      el("h3", {}, def.name),
+      el("p", { class: "muted" }, `Finish ${def.id === "COURSE" ? "every chapter" : def.id === "PROJECTS" ? "every project" : "every chapter in this track"} (${def.range}).`),
+      el("div", { class: "meter" }, el("div", { class: "bar" }, el("i", { style: `width:${pct}%` })), el("small", {}, `${def.n} of ${def.total} ${def.noun} complete`)),
+      el("a", { class: "btn alt small", href: def.href, html: `Keep going ${icon("arrow-right", 14)}` }));
+  }
+  const thumb = el("button", { class: "cert-thumb", "aria-label": `Open certificate: ${def.name}`, onclick: () => certModal(def), html: certSvg(def, certRead().name, rec.d) });
+  const act = fn => () => { if (!certRead().name) { toast("Type your name above first so it appears on the certificate."); $("#cert-name")?.focus(); return; } fn(def); };
+  return el("div", { class: "cert-card earned" + (def.grand ? " grand" : "") }, thumb,
+    el("h3", {}, def.name),
+    el("p", { class: "muted" }, `Earned ${certDateText(rec.d).toLowerCase().replace(/\b[a-z]{3}\b(?= \d{4})/, m => m[0].toUpperCase() + m.slice(1))}. ${def.range}.`),
+    el("div", { class: "row" },
+      el("button", { class: "btn small", onclick: act(certDownload), html: `${icon("download", 14)} Image` }),
+      el("button", { class: "btn alt small", onclick: act(certPrint), html: `${icon("print", 14)} Print` }),
+      el("button", { class: "btn ghost small", onclick: () => certModal(def) }, "View")));
+}
+
+function certificatesView(main) {
+  certSync();
+  const defs = certDefs(), earned = defs.filter(d => d.complete).length;
+  const art = el("article", { class: "doc" });
+  art.append(el("header", {},
+    el("div", { class: "eyebrow" }, "Proof of progress"),
+    el("h1", {}, "Certificates"),
+    el("p", { class: "lead" }, "Finish a track to earn its certificate. Finish all 60 chapters for the Python certificate, and every project for the Project Builder one. Save them as images or print them.")));
+  const grid = el("div", { class: "cert-grid" });
+  const redraw = () => grid.replaceChildren(...defs.map(certCard));
+  art.append(section("name", "Your name", [
+    el("p", { class: "muted" }, "This is printed on your certificates. It is saved only in this browser."),
+    el("div", { class: "cert-namebox" }, certNameField(redraw))]));
+  art.append(section("earned", `Your certificates (${earned} of ${defs.length})`, [grid]));
+  redraw();
+  main.replaceChildren(docPage(art));
+}
+
+/** Banner for the Overview (when the course is finished) and the block at the end of chapter 60. */
+function certCourseBanner() {
+  const defs = certDefs(), course = defs.find(d => d.id === "COURSE"), earned = defs.filter(d => d.complete).length;
+  if (!course.complete) return null;
+  return el("div", { class: "cert-banner" }, el("span", { html: icon("star", 20) }),
+    el("div", {}, el("b", {}, "Course complete"), el("p", {}, `You finished all ${course.total} chapters. ${earned} of ${defs.length} certificates earned.`)),
+    el("a", { class: "btn", href: "#/certificates", html: `Open certificates ${icon("arrow-right", 15)}` }));
+}
+function certEndBlock() {
+  const defs = certDefs(), course = defs.find(d => d.id === "COURSE"), earned = defs.filter(d => d.complete).length;
+  const msg = course.complete
+    ? `You finished the whole course. ${earned} of ${defs.length} certificates are ready to download.`
+    : `Finish this chapter and every one before it to earn the Python certificate. ${defs.filter(d => d.complete && d.id !== "COURSE" && d.id !== "PROJECTS").length} of 5 track certificates earned so far.`;
+  return el("div", { class: "cert-banner end" }, el("span", { html: icon("star", 20) }),
+    el("div", {}, el("b", {}, course.complete ? "Course complete" : "At the end of Python: certificates"), el("p", {}, msg)),
+    el("a", { class: "btn" + (course.complete ? "" : " alt"), href: "#/certificates", html: `Certificates ${icon("arrow-right", 15)}` }));
+}
+
 // ---- cheat notes page: the PDF and page previews are files in the cheatnotes/ folder ----
 const CHEAT_DIR = "cheatnotes/", CHEAT_PDF = CHEAT_DIR + "FLOWST-cheatnotes.pdf", CHEAT_N = 82, CHEAT_RATIO = 1019 / 720;
 const cheatPage = (i) => CHEAT_DIR + "p" + String(i + 1).padStart(2, "0") + ".webp";
@@ -15831,7 +16344,8 @@ function cheatView(main) {
   const prev = cheatViewer();
   art.append(section("get", "Get the PDF", url ? [
     el("div", { class: "cheat-actions" },
-      el("a", { class: "btn", href: url, download: "FLOWST-cheatnotes.pdf" }, "Download PDF"),
+      el("a", { class: "btn", href: url, download: "FLOWST-cheatnotes.pdf", title: "Downloads the PDF and opens FLOWST on GitHub in a new tab",
+        onclick: () => { try { window.open("https://github.com/devanshhuw/flowst", "_blank", "noopener"); } catch { /* popup blocked: the download still happens */ } } }, "Download PDF"),
       el("a", { class: "btn alt", href: url, target: "_blank", rel: "noopener" }, "Open in new tab"),
       el("a", { class: "btn alt", href: "#cheat-preview", onclick: (e) => { e.preventDefault(); prev.scrollIntoView({ behavior: "smooth", block: "start" }); } }, "Jump to preview")),
     el("p", { class: "muted", style: "margin:10px 0 0" }, "82 pages, A4, dark theme. The preview works in any browser. The PDF and page images live in the cheatnotes folder, so keep it next to this file."),
@@ -15862,7 +16376,7 @@ async function boot() {
   dock.restoreScratch();
   buildFooter();
   $("#scrim").addEventListener("click", () => toggleNav(false));
-  on("progress", () => { buildSidebar(); buildTopbar(); buildFooter(); });
+  on("progress", () => { certSync(); buildSidebar(); buildTopbar(); buildFooter(); certAnnounceSoon(2400); });
   on("dock", () => { $("#term-toggle")?.classList.toggle("on", dock.isOpen()); });
   window.addEventListener("hashchange", route);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", buildTopbar);
@@ -15872,8 +16386,10 @@ async function boot() {
     if (last && last.kind === "chapter" && isUnlocked(Number(last.id))) location.hash = `#/chapter/${last.id}`;
     else if (last && last.kind === "project") location.hash = `#/project/${last.id}`;
   }
+  certSync();
   await route();
   emit("ready");
+  certAnnounceSoon(900);
   if (!state.progress.last || !state.progress.last.kind) toast("Welcome to FLOWST. Press ? for keyboard shortcuts.");
 }
 
