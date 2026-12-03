@@ -12473,6 +12473,12 @@ function stats() {
 }
 
 const chapterRec = id => (PROG.chapters[id] ||= { exercises: {}, attempts: {}, quiz_best: 0, quiz_total: 0, challenge: false, complete: false });
+const chapterAllDone = (ch, rec) => !!rec.challenge && ch.exercises.every((_, i) => !!(rec.exercises || {})[String(i)]);
+function reconcileComplete() {
+  let changed = false;
+  for (const id of chapterIds) { const rec = PROG.chapters[id]; if (!rec) continue; const want = chapterAllDone(chapterOr404(id), rec); if (!!rec.complete !== want) { rec.complete = want; changed = true; } }
+  if (changed) save();
+}
 const completedChapters = () => new Set(Object.entries(PROG.chapters).filter(([, v]) => v.complete).map(([k]) => Number(k)));
 const projectRec = slug => (PROG.projects[slug] ||= { status: "started", milestones: [], hints: 0, attempts: 0 });
 
@@ -12674,15 +12680,18 @@ async function check(b) {
     const rec = chapterRec(cid);
     rec.attempts[key] = (rec.attempts[key] || 0) + 1;
     let gained = 0, newly = false, next = null;
+    const wasComplete = !!rec.complete;
     if (kind === "exercise") {
       if (result.passed && !rec.exercises[key]) { rec.exercises[key] = true; gained = award(XP.exercise); }
     } else if (result.passed && !rec.challenge) {
-      rec.challenge = true; rec.complete = true; newly = true; gained = award(XP.challenge);
-      const at = chapterIds.indexOf(cid);
-      next = at + 1 < chapterIds.length ? chapterIds[at + 1] : null;
+      rec.challenge = true; gained = award(XP.challenge);
     }
+    rec.complete = chapterAllDone(ch, rec);
+    newly = rec.complete && !wasComplete;
+    if (newly) { const at = chapterIds.indexOf(cid); next = at + 1 < chapterIds.length ? chapterIds[at + 1] : null; }
+    const exercisesLeft = ch.exercises.filter((_, i) => !rec.exercises[String(i)]).length;
     save();
-    return { result, xp_gained: gained, chapter_complete: newly, unlocked_next: next, solution_available: solutionAvailable(cid, key) || !!task.local_only, stats: stats() };
+    return { result, xp_gained: gained, chapter_complete: newly, unlocked_next: next, exercises_left: exercisesLeft, challenge_done: !!rec.challenge, solution_available: solutionAvailable(cid, key) || !!task.local_only, stats: stats() };
   }
   if (kind === "project") {
     const slug = need(b, "slug", "string"), p = projectOr404(slug);
@@ -13472,6 +13481,7 @@ function taskCard(opts) {
       if (r.result.passed) { status.className = "status-chip done"; status.textContent = opts.localOnly ? "Done" : "Passed"; card.classList.add("pass"); }
       if (r.xp_gained) toast(`+${r.xp_gained} XP`);
       if (r.chapter_complete) toast(r.unlocked_next ? `Chapter complete. Chapter ${r.unlocked_next} is unlocked.` : "Chapter complete.");
+      else if (r.result.passed && r.challenge_done && r.exercises_left > 0) toast(`Not complete yet: ${r.exercises_left} exercise${r.exercises_left === 1 ? "" : "s"} left in this chapter.`, "err");
       if (opts.onResult) await opts.onResult(r);
       await refreshProgress();
     } catch (err) {
@@ -13628,13 +13638,18 @@ async function chapterView(main, id) {
     key: `ex:${id}:${ex.index}`, tests: ex.tests, done: !!cs.exercises[String(ex.index)],
     localOnly: ex.local_only, body: code => ({ kind: "exercise", chapter: id, index: ex.index, code }),
     solutionUrl: `/api/chapters/${id}/solution/${ex.index}`,
+    onResult: async r => { if (r.chapter_complete) setTimeout(() => location.reload(), 1500); },
   }))));
 
   art.append(section("quiz", "Quiz", [quizView(ch, cs.quiz_best)]));
 
   const c = ch.challenge;
   art.append(section("challenge", "Mini challenge", [
-    callout("tip", "flag", [el("p", {}, "Pass this challenge to complete the chapter and unlock the next one.")]),
+    (() => {
+      const left = ch.exercises.filter(ex => !cs.exercises[String(ex.index)]).map(ex => ex.index + 1);
+      if (cs.challenge && left.length) return callout("warn", "alert", [el("p", {}, `Challenge passed, but this chapter is not complete yet. Finish ${left.length === 1 ? "exercise" : "exercises"} ${left.join(", ")} above.`)]);
+      return callout("tip", "flag", [el("p", {}, left.length ? `Pass this challenge and finish all ${ch.exercises.length} exercises (${left.length} left) to complete the chapter and unlock the next one.` : "Pass this challenge to complete the chapter and unlock the next one.")]);
+    })(),
     taskCard({
       title: c.title, prompt: c.prompt, starter: c.starter, hint: c.hint, key: `ch:${id}`, tests: c.tests, done: !!cs.challenge,
       localOnly: c.local_only, body: code => ({ kind: "challenge", chapter: id, code }), solutionUrl: `/api/chapters/${id}/solution/c`,
@@ -16363,6 +16378,7 @@ function cheatView(main) {
 // ---- boot ------------------------------------------------------------------------------------
 async function boot() {
   try {
+    reconcileComplete();
     await loadMeta();
     await refreshProgress();
   } catch (err) {
