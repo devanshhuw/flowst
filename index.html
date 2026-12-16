@@ -1479,6 +1479,152 @@ ul.recap li::before { content: ""; position: absolute; left: 13px; top: 15px; wi
 :root[data-ui="modern"]:not([data-theme="dark"]) .t-self { color: #0b63c5; }
 :root[data-ui="modern"][data-theme="dark"] .t-self { color: #8ad8ff; }
 
+/* ---- practice terminal: docked half page (Right / Left / Bottom) or floating; drag the title bar to move ---- */
+html.dk-dragging, html.dk-dragging * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+html.dk-resizing, html.dk-resizing * { user-select: none !important; }
+#dock-snap { position: fixed; z-index: 70; pointer-events: none; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--accent); border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); font: 600 15px var(--font-sans); }
+#dock-snap[data-zone="left"] { left: 0; top: var(--dock-top, 46px); bottom: 0; width: 50vw; }
+#dock-snap[data-zone="right"] { right: 0; top: var(--dock-top, 46px); bottom: 0; width: 50vw; }
+#dock-snap[data-zone="bottom"] { left: 0; right: 0; bottom: 0; height: 42vh; }
+#dock-snap[data-zone="float"] { inset: 4vh 12vw; }
+@keyframes dock-slide-r { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes dock-slide-l { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes dock-slide-b { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@media (min-width: 901px) {
+  html.dk-on #dock-backdrop { display: none; }
+  html.dk-on #dock:not(.full) { width: auto; height: auto; margin: 0; border-radius: 0; box-shadow: none; border: 0; background: var(--dk-ed); }
+  html.dk-on #dock:not(.full) #dock-resize { display: block; position: absolute; z-index: 5; background: transparent; }
+  html.dk-on #dock:not(.full) #dock-resize:hover, html.dk-resizing #dock #dock-resize { background: var(--accent-soft); }
+  html.dk-right #dock:not(.full) { inset: var(--dock-top) 0 0 auto; width: var(--dock-w); border-left: 1px solid var(--line-strong); animation: dock-slide-r .2s ease-out; }
+  html.dk-left #dock:not(.full) { inset: var(--dock-top) auto 0 0; width: var(--dock-w); border-right: 1px solid var(--line-strong); animation: dock-slide-l .2s ease-out; }
+  html.dk-bottom #dock:not(.full) { inset: auto 0 0 0; height: var(--dock-h); border-top: 1px solid var(--line-strong); animation: dock-slide-b .2s ease-out; }
+  html.dk-right #dock-resize { top: 0; bottom: 0; left: -4px; width: 8px; height: auto; right: auto; cursor: ew-resize; }
+  html.dk-left #dock-resize { top: 0; bottom: 0; right: -4px; width: 8px; height: auto; left: auto; cursor: ew-resize; }
+  html.dk-bottom #dock-resize { left: 0; right: 0; top: -4px; height: 8px; cursor: ns-resize; }
+  /* the page makes room instead of being covered */
+  html.dk-right #body { margin-right: var(--dock-w); }
+  html.dk-left #body { margin-left: var(--dock-w); }
+  html.dk-right #footer { margin-right: calc(var(--dock-w) + var(--ft-gap, 0px)); }
+  html.dk-left #footer { margin-left: calc(var(--dock-w) + var(--ft-gap, 0px)); }
+  html.dk-bottom #app { padding-bottom: var(--dock-h); }
+  /* editor above output when the panel is narrow */
+  html.dk-right .pane-script, html.dk-left .pane-script { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  html.dk-right .pane-script .ed, html.dk-left .pane-script .ed { border-width: 0 0 1px 0; }
+  /* not enough width for three columns: hide the outline, then the chapter list */
+  html.dk-narrow .toc { display: none; }
+  html.dk-narrow .page { grid-template-columns: minmax(0, 780px); }
+  html.dk-tiny #body { grid-template-columns: minmax(0, 1fr); }
+  html.dk-tiny #sidebar { display: none; }
+  html.dk-tiny #footer .f-right { display: none; }
+  html.dk-tiny #footer { justify-content: flex-start; }
+  html.dk-on .page { padding-left: 24px; padding-right: 24px; }
+  /* modern: floating rounded card with a gap, like the page card */
+  :root[data-ui="modern"] { --ft-gap: 12px; }
+  :root[data-ui="modern"].dk-right #dock:not(.full) { inset: var(--dock-top) 12px 12px auto; width: calc(var(--dock-w) - 12px); border: 1px solid var(--line); border-radius: 18px; }
+  :root[data-ui="modern"].dk-left #dock:not(.full) { inset: var(--dock-top) auto 12px 12px; width: calc(var(--dock-w) - 12px); border: 1px solid var(--line); border-radius: 18px; }
+  :root[data-ui="modern"].dk-bottom #dock:not(.full) { inset: auto 12px 12px 12px; height: calc(var(--dock-h) - 12px); border: 1px solid var(--line); border-radius: 18px; }
+  :root[data-ui="modern"].dk-bottom #app { padding-bottom: var(--dock-h); }
+}
+
+/* ============ practice terminal: VS Code look, kept minimal ============ */
+#dock { --dk-strip: var(--bg-soft); --dk-ed: var(--bg); background: var(--dk-ed); color: var(--fg); font: 400 13px var(--font-sans); }
+#dock [hidden] { display: none !important; }
+#dock .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes dk-pulse { 50% { opacity: .35; } }
+
+/* tab strip: file tab + REPL on the left, quiet icon actions on the right */
+#dock .dk-strip { container-type: inline-size; display: flex; align-items: stretch; flex: none; height: 36px; background: var(--dk-strip); border-bottom: 1px solid var(--line); cursor: grab; user-select: none; -webkit-user-select: none; }
+#dock .dk-tabs { display: flex; flex: 0 1 auto; align-items: stretch; min-width: 0; }
+#dock .dk-tabs .dk-tab:first-child { flex: 0 1 auto; min-width: 56px; }
+#dock .dk-tabs .dk-tab + .dk-tab { flex: none; }
+#dock .dk-tab { position: relative; display: inline-flex; align-items: center; gap: 7px; min-width: 0; max-width: 230px; padding: 0 14px 0 12px; margin: 0; font: 400 13px var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--muted); background: transparent; border: 0; border-right: 1px solid var(--line); border-radius: 0; box-shadow: none; clip-path: none; cursor: pointer; white-space: nowrap; }
+#dock .dk-tab:hover { color: var(--fg); }
+#dock .dk-tab.on { color: var(--fg); background: var(--dk-ed); box-shadow: inset 0 2px 0 var(--accent); margin-bottom: -1px; }
+#dock .dk-tab:focus-visible { outline: 1px solid var(--accent); outline-offset: -2px; }
+#dock .dk-ti { display: inline-flex; flex: none; color: var(--muted); }
+#dock .dk-tab.on .dk-ti { color: var(--t-kw, var(--accent)); }
+#dock .dk-tab .ico { stroke-width: 1.5; }
+#dock .dk-tab .file-label { flex: 0 1 auto; min-width: 0; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: inherit; color: inherit; }
+#dock .dk-tab .file-label.scratch { font-style: italic; color: inherit; font-weight: 400; }
+#dock .dk-sp { flex: 1; min-width: 0; }
+#dock .dk-acts { display: flex; align-items: center; flex: none; gap: 1px; padding: 0 6px 0 4px; }
+#dock .dk-ic { appearance: none; -webkit-appearance: none; position: relative; display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; margin: 0; padding: 0; font: inherit; color: var(--muted); background: transparent; border: 0; border-radius: 5px; box-shadow: none; clip-path: none; text-shadow: none; transform: none; cursor: pointer; }
+#dock .dk-ic .ico { stroke-width: 1.5; }
+#dock .dk-ic:hover { color: var(--fg); background: var(--hover); }
+#dock .dk-ic:active { background: var(--counter-bg, var(--hover)); transform: none; }
+#dock .dk-ic:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+#dock .dk-ic[disabled] { opacity: .3; cursor: default; pointer-events: none; }
+#dock .dk-ic.on { color: var(--accent-text); background: var(--accent-soft); }
+#dock .dk-run { color: var(--ok); }
+#dock .dk-run.busy .ico { animation: dk-pulse 1s ease-in-out infinite; }
+#dock .dk-stop { color: var(--err); }
+#dock .dk-sep { flex: none; width: 1px; height: 14px; margin: 0 5px; background: var(--line-strong); opacity: .55; }
+@container (max-width: 560px) { #dock .dk-max { display: none; } }
+@container (max-width: 470px) { #dock .dk-sep { display: none; } #dock .dk-tab { padding: 0 10px; gap: 6px; } }
+
+/* editor: no frame, dim line numbers */
+#dock .pane-script .ed, #dock .pane-script .ed:focus-within { background: var(--dk-ed); border-color: var(--line); border-radius: 0; box-shadow: none; }
+#dock .ed-gutter { background: transparent; color: var(--faint); border-right: 0; }
+#dock .ed-ta, #dock .ed { scrollbar-width: thin; scrollbar-color: rgba(140, 140, 160, .35) transparent; }
+
+/* terminal: a quiet TERMINAL title, no scanlines */
+#dock .dk-termwrap { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--dk-ed); }
+#dock .dk-term-head { display: flex; align-items: center; flex: none; height: 32px; padding: 0 6px 0 16px; gap: 1px; }
+#dock .dk-th-title { display: inline-flex; align-items: center; height: 100%; padding: 0; font: 600 11px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); box-shadow: inset 0 -1px 0 var(--fg-2); }
+#dock .dk-termwrap .term { flex: 1; min-height: 0; height: auto; padding: 2px 16px 12px; color: var(--fg-2); background: var(--dk-ed); background-image: none; scrollbar-width: thin; scrollbar-color: rgba(140, 140, 160, .35) transparent; }
+#dock .term-out { line-height: 20px; }
+
+/* status bar */
+#dock .dk-status { container-type: inline-size; display: flex; align-items: center; flex: none; height: 24px; padding: 0 12px; gap: 16px; font: 400 12px var(--font-sans); color: var(--muted); background: var(--dk-strip); border-top: 1px solid var(--line); user-select: none; -webkit-user-select: none; }
+#dock .dk-status .state { display: inline-flex; align-items: center; gap: 7px; font: 400 12px var(--font-sans); color: var(--muted); }
+#dock .dk-status .state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+#dock .dk-status .state.run { color: var(--fg); }
+#dock .dk-status .state.run::before { background: var(--ok); animation: dk-pulse 1s ease-in-out infinite; }
+#dock .dk-sg { display: inline-flex; gap: 16px; }
+@container (max-width: 520px) { #dock .dk-more { display: none; } }
+
+/* move menu */
+#dock .dk-menu { position: absolute; z-index: 30; min-width: 232px; padding: 4px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+#dock .dk-mi { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 10px; margin: 0; font: 400 13px var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--fg-2); background: transparent; border: 0; border-radius: 5px; box-shadow: none; clip-path: none; text-align: left; cursor: pointer; }
+#dock .dk-mi .ico { stroke-width: 1.5; flex: none; color: var(--muted); }
+#dock .dk-mi:hover, #dock .dk-mi:focus-visible { color: var(--fg); background: var(--row-active, var(--hover)); outline: 0; }
+#dock .dk-mi .tick { margin-left: auto; color: var(--accent); }
+#dock .dk-mhint { margin: 4px 0 0; padding: 7px 10px 4px; font-size: 11.5px; color: var(--faint); border-top: 1px solid var(--line); }
+
+/* My files = the explorer */
+#dock .files-pane { background: var(--dk-strip); border-right: 1px solid var(--line); font-size: 13px; scrollbar-width: thin; }
+#dock .files-head { padding: 9px 8px 6px 16px; gap: 6px; background: var(--dk-strip); }
+#dock .files-head b { font: 600 11px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); }
+#dock .files-head .muted { font-size: 11px; }
+#dock .files-list { padding: 0 0 8px; }
+#dock .file-row { padding: 5px 12px 5px 16px; margin: 0; font: 400 13px var(--font-sans); border: 0; border-radius: 0; background: transparent; box-shadow: none; clip-path: none; }
+#dock .file-row:hover { background: var(--hover); }
+#dock .file-row.on { background: var(--row-active, var(--surface-2)); box-shadow: inset 2px 0 0 var(--accent); }
+#dock .fr-name { font-weight: 400; font-size: 13px; }
+#dock .fr-meta { font-size: 11.5px; color: var(--muted); }
+#dock .fr-run { padding: 0 2px; font-size: 10.5px; border: 0; }
+#dock .files-cur { margin: 6px 10px 10px; padding: 10px 0 0; background: transparent; border: 0; border-top: 1px solid var(--line); }
+#dock .fc-title { font-weight: 600; font-size: 13px; }
+#dock .file-notes { font: 400 12.5px/1.45 var(--font-sans); background: var(--dk-ed); border: 1px solid var(--line); border-radius: 4px; }
+#dock .files-foot { border-top: 1px solid var(--line); }
+#dock .files-pane .btn { height: 26px; padding: 0 10px; font: 500 12px var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--fg-2); background: transparent; border: 1px solid var(--line-strong); border-radius: 4px; box-shadow: none; clip-path: none; transform: none; }
+#dock .files-pane .btn:hover { color: var(--fg); background: var(--hover); }
+#dock .files-pane .btn:not(.alt):not(.ghost) { color: var(--on-accent, #1b1500); background: var(--accent); border-color: transparent; }
+#dock .files-pane .btn:not(.alt):not(.ghost):hover { background: var(--accent-hover); }
+#dock .files-pane .btn.ghost { border-color: transparent; color: var(--muted); }
+@media (min-width: 901px) { #dock .dock-body.has-files { grid-template-columns: 236px minmax(0, 1fr); } }
+
+/* phones: the terminal is full screen, so the strip keeps only what is needed */
+@media (max-width: 900px) {
+  #dock .dk-layout, #dock .dk-max { display: none; }
+  #dock .dk-strip { cursor: default; }
+}
+@media (pointer: coarse) {
+  #dock .dk-strip { height: 44px; }
+  #dock .dk-ic { width: 36px; height: 36px; }
+  #dock .dk-tab { padding: 0 11px; }
+}
+
 
 /* ---- cheat notes page ---- */
 .cheat-actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -12347,6 +12493,13 @@ const P = {
   download: '<path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/>',
   print: '<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="1"/><path d="M7 14h10v6H7z"/>',
   folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  save: '<path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7M7 21v-7h10v7"/>',
+  clear: '<path d="M3 6h11M3 12h7M3 18h11"/><path d="m14 11 6 6m0-6-6 6"/>',
+  "file-code": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m10 13-2 2 2 2M14 13l2 2-2 2"/>',
+  "dock-right": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M13 4v16"/><path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6z" fill="currentColor" fill-opacity=".35" stroke="none"/>',
+  "dock-left": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M11 4v16"/><path d="M11 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6z" fill="currentColor" fill-opacity=".35" stroke="none"/>',
+  "dock-bottom": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18"/><path d="M3 14h18v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" fill-opacity=".35" stroke="none"/>',
+  "dock-float": '<rect x="3" y="4" width="18" height="16" rx="2"/><rect x="7" y="8" width="10" height="8" rx="1" fill="currentColor" fill-opacity=".35"/>',
 };
 
 function icon(name, size = 16, cls = "") {
@@ -13383,37 +13536,51 @@ class Dock {
     this.tab = "script";
     this.full = false;
     this.replStarted = false;
-    this.runBtn = el("button", { class: "btn small", title: "Run (Ctrl+Enter)", onclick: () => this.run() });
-    this.stopBtn = el("button", { class: "btn danger small", title: "Stop the program", onclick: () => this.terminal().stop(), disabled: true, html: `${icon("stop", 12)} Stop` });
-    this.tabScript = el("button", { class: "btn alt small", onclick: () => this.show("script") }, "Script");
-    this.tabRepl = el("button", { class: "btn alt small", onclick: () => this.show("repl") }, "REPL");
-    this.fullBtn = el("button", { class: "icon-btn", title: "Toggle full screen", onclick: () => this.setFull(!this.full), html: icon("maximize", 16) });
-    this.status = el("span", { class: "state" }, "Idle");
-    this.filesBtn = el("button", { class: "btn alt small files-toggle", title: "My files: save, reopen and revise your code", "aria-expanded": "false", onclick: () => this.setFilesOpen(!this.filesOpen) }, "Files");
-    this.saveBtn = el("button", { class: "btn alt small", onclick: () => this.saveVersion() }, "Save as file");
+    const sr = t => `<span class="sr">${t}</span>`;
+    const ib = (cls, title, name, size, label, onclick, extra = {}) => el("button", { class: "dk-ic " + cls, type: "button", title, onclick, html: icon(name, size) + sr(label), ...extra });
     this.fileLabel = el("span", { class: "file-label", "aria-live": "polite" }, "Scratch pad");
+    this.runBtn = ib("dk-run", "Run (Ctrl+Enter)", "play", 15, "Run", () => this.run());
+    this.stopBtn = ib("dk-stop", "Stop the program", "stop", 14, "Stop", () => this.terminal().stop(), { disabled: true });
+    this.tabScript = el("button", { class: "dk-tab", type: "button", role: "tab", title: "Script: write a program and run it", onclick: () => this.show("script") },
+      el("span", { class: "dk-ti", html: icon("file-code", 15) }), this.fileLabel);
+    this.tabRepl = el("button", { class: "dk-tab", type: "button", role: "tab", title: "REPL: try one line at a time", onclick: () => this.show("repl") },
+      el("span", { class: "dk-ti", html: icon("terminal", 15) }), el("span", { class: "lab" }, "REPL"));
+    this.fullBtn = ib("dk-max", "Maximize", "maximize", 15, "Toggle full screen", () => this.setFull(!this.full));
+    this.filesBtn = ib("files-toggle", "My files: save, reopen and revise your code", "folder", 16, "Files", () => this.setFilesOpen(!this.filesOpen), { "aria-expanded": "false" });
+    this.saveBtn = ib("dk-save", "Save as file (Ctrl+S)", "save", 15, "Save as file", () => this.saveVersion());
+    this.layoutBtn = ib("dk-layout", "Move the terminal", "dock-right", 16, "Move terminal", e => { e.stopPropagation(); this.toggleLayoutMenu(); }, { "aria-haspopup": "menu", "aria-expanded": "false" });
+    const closeBtn = el("button", { class: "dk-ic dk-close", type: "button", title: "Close (Esc)", "aria-label": "Close practice terminal", onclick: () => this.close(), html: icon("x", 16) });
+    this.status = el("span", { class: "state", role: "status" }, "Idle");
+    this.restartBtn = ib("dk-restart", "Restart the REPL", "reset", 14, "Restart", () => this.restartRepl(), { id: "repl-restart" });
+    const clearBtn = which => ib("dk-clear", "Clear output (Ctrl+L)", "clear", 15, "Clear", () => (which === "repl" ? this.replTerm : this.scriptTerm).clear());
+    const termHead = (...btns) => el("div", { class: "dk-term-head" }, el("span", { class: "dk-th-title" }, "Terminal"), el("span", { class: "dk-sp" }), ...btns);
     this.filesPane = el("aside", { class: "files-pane", "aria-label": "My files" });
-    this.restartBtn = el("button", { class: "btn ghost small", id: "repl-restart", title: "Restart the REPL", onclick: () => this.restartRepl(), html: `${icon("reset", 14)} Restart` });
-    const closeBtn = el("button", { class: "icon-btn", title: "Close (Esc)", "aria-label": "Close practice terminal", onclick: () => this.close(), html: icon("x", 16) });
-    const bar = el("div", { class: "dock-bar" },
-      el("div", { class: "dock-top" },
-        el("span", { class: "dock-tab" }, "Practice terminal"),
-        el("span", { class: "sp" }), el("span", { class: "dock-hint" }, "Esc to close"), this.fullBtn, closeBtn),
-      el("div", { class: "dock-tools" }, this.tabScript, this.tabRepl, this.runBtn, this.stopBtn,
-        el("button", { class: "btn ghost small", title: "Clear output (Ctrl+L)", onclick: () => this.terminal().clear() }, "Clear"),
-        this.restartBtn, this.status, this.filesBtn, this.saveBtn, this.fileLabel));
+    const strip = el("div", { class: "dk-strip" },
+      el("div", { class: "dk-tabs", role: "tablist", "aria-label": "Practice terminal" }, this.tabScript, this.tabRepl),
+      el("span", { class: "dk-sp dk-grab", title: "Drag this bar to dock the terminal left, right or bottom" }),
+      el("div", { class: "dk-acts" }, this.runBtn, this.stopBtn, el("i", { class: "dk-sep", "aria-hidden": "true" }), this.filesBtn, this.saveBtn,
+        el("i", { class: "dk-sep", "aria-hidden": "true" }), this.layoutBtn, this.fullBtn, closeBtn));
     this.paneScript = el("div", { class: "dock-pane pane-script on" });
     this.paneRepl = el("div", { class: "dock-pane pane-repl" });
+    this.scriptWrap = el("div", { class: "dk-termwrap" }, termHead(clearBtn("script")));
+    this.replWrap = el("div", { class: "dk-termwrap" }, termHead(this.restartBtn, clearBtn("repl")));
     this.body = el("div", { class: "dock-body" }, this.filesPane, this.paneScript, this.paneRepl);
-    this.root.append(el("div", { id: "dock-resize", title: "Drag to resize" }), bar, this.body);
+    this.curPos = el("span", { class: "dk-si" }, "Ln 1, Col 1");
+    this.sbEditor = el("span", { class: "dk-sg" }, this.curPos, el("span", { class: "dk-si dk-more" }, "Spaces: 4"), el("span", { class: "dk-si dk-more" }, "UTF-8"));
+    this.sbLang = el("span", { class: "dk-si" }, "Python");
+    this.statusBar = el("div", { class: "dk-status" }, this.status, el("span", { class: "dk-sp" }), this.sbEditor, this.sbLang);
+    this.root.append(el("div", { id: "dock-resize", title: "Drag to resize. Double-click to reset." }), strip, this.body, this.statusBar);
     this.editor = new CodeEditor(this.paneScript, {
       value: STARTER, fill: true, onRun: () => this.run(),
-      onChange: code => this.onEdit(code),
+      onChange: code => { this.onEdit(code); this.updateCursor(); },
     });
-    this.scriptTerm = new Terminal(this.paneScript, { mode: "script", name: "script" });
-    this.replTerm = new Terminal(this.paneRepl, { mode: "repl", name: "repl" });
+    this.paneScript.append(this.scriptWrap); this.paneRepl.append(this.replWrap);
+    this.scriptTerm = new Terminal(this.scriptWrap, { mode: "script", name: "script" });
+    this.replTerm = new Terminal(this.replWrap, { mode: "repl", name: "repl" });
+    this.initCursor();
     on("run-state", d => this.onState(d));
     this.initResize();
+    this.initLayout();
     filesInitDock(this);
     this.show("script");
   }
@@ -13424,7 +13591,7 @@ class Dock {
 
   onState({ terminal, running }) {
     if (terminal === this.terminal().name) {
-      this.runBtn.innerHTML = running ? `${icon("play", 12)} Running` : `${icon("play", 12)} Run`;
+      this.runBtn.classList.toggle("busy", running); this.runBtn.title = running ? "Running..." : "Run (Ctrl+Enter)"; this.runBtn.querySelector(".sr").textContent = running ? "Running" : "Run";
       this.runBtn.disabled = running && this.tab === "script";
       this.stopBtn.disabled = !running;
       this.status.textContent = running ? "Running" : "Idle";
@@ -13439,7 +13606,8 @@ class Dock {
     this.paneRepl.classList.toggle("on", tab === "repl");
     this.tabScript.classList.toggle("on", tab === "script");
     this.tabRepl.classList.toggle("on", tab === "repl");
-    this.restartBtn.style.display = tab === "repl" ? "" : "none";
+    this.tabScript.setAttribute("aria-selected", String(tab === "script")); this.tabRepl.setAttribute("aria-selected", String(tab === "repl"));
+    this.sbEditor.hidden = tab !== "script"; this.sbLang.textContent = tab === "repl" ? "Python REPL" : "Python"; this.updateCursor();
     this.onState({ terminal: this.terminal().name, running: this.terminal().running });
     if (tab === "repl" && !this.replTerm.running && !this.replStarted) { this.replStarted = true; this.replTerm.start("repl"); }
     (tab === "repl" ? this.replTerm.input : this.editor.ta).focus();
@@ -13448,18 +13616,20 @@ class Dock {
   open(tab = this.tab) {
     this.root.classList.remove("hidden");
     this.show(tab);
+    this.applyLayout();
     emit("dock", { open: true });
   }
 
-  close() { filesPersistNow(); this.viaPlayground = false; this.setFull(false); this.root.classList.add("hidden"); emit("dock", { open: false }); }
+  close() { this.closeLayoutMenu(); filesPersistNow(); this.viaPlayground = false; this.setFull(false); this.root.classList.add("hidden"); this.applyLayout(); emit("dock", { open: false }); }
   toggle() { this.root.classList.contains("hidden") ? this.open() : this.close(); }
   isOpen() { return !this.root.classList.contains("hidden"); }
 
   setFull(full) {
     this.full = full;
     this.root.classList.toggle("full", full);
-    this.fullBtn.innerHTML = icon(full ? "minimize" : "maximize", 16);
+    this.fullBtn.querySelector("svg").outerHTML = icon(full ? "minimize" : "maximize", 15); this.fullBtn.title = full ? "Restore" : "Maximize";
     if (full) this.open();
+    this.applyLayout();
     emit("dock", { open: this.isOpen(), full });
   }
 
@@ -13478,18 +13648,167 @@ class Dock {
     if (run) this.run();
   }
 
+  /** Ln / Col in the status bar, like the editor it imitates. */
+  initCursor() {
+    const ta = this.editor.ta;
+    for (const ev of ["keyup", "click", "input", "focus", "select"]) ta.addEventListener(ev, () => this.updateCursor());
+  }
+
+  updateCursor() {
+    if (!this.curPos || !this.editor) return;
+    const ta = this.editor.ta, s = ta.selectionStart || 0, e = ta.selectionEnd || 0, before = ta.value.slice(0, s);
+    const ln = before.split("\n").length, col = s - (before.lastIndexOf("\n") + 1) + 1;
+    this.curPos.textContent = `Ln ${ln}, Col ${col}` + (e > s ? ` (${e - s} selected)` : "");
+  }
+
+  /** The button shows where the terminal is now. */
+  syncPosUi() {
+    if (!this.layoutBtn) return;
+    const names = { right: "right half", left: "left half", bottom: "bottom", float: "floating window" };
+    this.layoutBtn.innerHTML = icon("dock-" + this.pos, 16) + '<span class="sr">Move terminal</span>';
+    this.layoutBtn.title = "Move the terminal (now: " + names[this.pos] + ")";
+  }
+
+  toggleLayoutMenu() { if (this.menu) this.closeLayoutMenu(); else this.openLayoutMenu(); }
+
+  openLayoutMenu() {
+    if (this.menu) return;
+    const items = [["right", "Dock right (half page)"], ["left", "Dock left (half page)"], ["bottom", "Dock bottom"], ["float", "Floating window"]];
+    const menu = el("div", { class: "dk-menu", role: "menu", "aria-label": "Move the terminal" },
+      ...items.map(([p, label]) => el("button", {
+        class: "dk-mi" + (p === this.pos ? " on" : ""), type: "button", role: "menuitemradio", "aria-checked": String(p === this.pos),
+        onclick: () => { this.closeLayoutMenu(); this.setPos(p); },
+        html: icon("dock-" + p, 15) + `<span>${label}</span>` + (p === this.pos ? icon("check", 14, "tick") : ""),
+      })),
+      el("div", { class: "dk-mhint" }, "You can also drag the tab bar to a screen edge."));
+    this.root.append(menu); this.menu = menu;
+    const b = this.layoutBtn.getBoundingClientRect(), d = this.root.getBoundingClientRect(), w = menu.offsetWidth;
+    menu.style.top = Math.round(b.bottom - d.top + 4) + "px";
+    menu.style.left = Math.max(8, Math.min(d.width - w - 8, Math.round(b.right - d.left - w))) + "px";
+    this.layoutBtn.setAttribute("aria-expanded", "true");
+    (menu.querySelector(".dk-mi.on") || menu.querySelector(".dk-mi")).focus();
+    this._menuAway = e => { if (!menu.contains(e.target) && !this.layoutBtn.contains(e.target)) this.closeLayoutMenu(); };
+    this._menuKey = e => {
+      const its = [...menu.querySelectorAll(".dk-mi")], i = its.indexOf(document.activeElement);
+      const go = n => { e.preventDefault(); e.stopPropagation(); its[(n + its.length) % its.length].focus(); };
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); this.closeLayoutMenu(true); }
+      else if (e.key === "ArrowDown") go(i + 1);
+      else if (e.key === "ArrowUp") go(i - 1);
+      else if (e.key === "Home") go(0);
+      else if (e.key === "End") go(its.length - 1);
+      else if (e.key === "Tab") this.closeLayoutMenu();
+    };
+    document.addEventListener("pointerdown", this._menuAway, true);
+    window.addEventListener("keydown", this._menuKey, true);
+  }
+
+  closeLayoutMenu(refocus = false) {
+    if (!this.menu) return;
+    document.removeEventListener("pointerdown", this._menuAway, true);
+    window.removeEventListener("keydown", this._menuKey, true);
+    this.menu.remove(); this.menu = null;
+    this.layoutBtn.setAttribute("aria-expanded", "false");
+    if (refocus) this.layoutBtn.focus();
+  }
+
   initResize() {
     const handle = this.root.querySelector("#dock-resize");
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
     handle.addEventListener("pointerdown", e => {
+      if (!this.docked()) return;
       e.preventDefault();
       handle.setPointerCapture(e.pointerId);
+      document.documentElement.classList.add("dk-resizing");
       const move = ev => {
-        const h = Math.min(window.innerHeight - 160, Math.max(180, window.innerHeight - ev.clientY));
-        this.root.style.setProperty("--dock-h", h + "px");
+        if (this.pos === "right") this.fw = clamp((innerWidth - ev.clientX) / innerWidth, .25, .75);
+        else if (this.pos === "left") this.fw = clamp(ev.clientX / innerWidth, .25, .75);
+        else this.fh = clamp((innerHeight - ev.clientY) / innerHeight, .2, .75);
+        this.applyLayout();
       };
-      const up = () => { handle.removeEventListener("pointermove", move); handle.removeEventListener("pointerup", up); };
-      handle.addEventListener("pointermove", move);
-      handle.addEventListener("pointerup", up);
+      const up = () => {
+        handle.removeEventListener("pointermove", move); handle.removeEventListener("pointerup", up); handle.removeEventListener("pointercancel", up);
+        document.documentElement.classList.remove("dk-resizing"); this.saveLayout();
+      };
+      handle.addEventListener("pointermove", move); handle.addEventListener("pointerup", up); handle.addEventListener("pointercancel", up);
+    });
+    handle.addEventListener("dblclick", () => { this.fw = .5; this.fh = .42; this.applyLayout(); this.saveLayout(); });
+  }
+
+  /** Where the terminal lives on a wide screen: right or left half, bottom, or a floating window. */
+  initLayout() {
+    let s = {};
+    try { s = JSON.parse(store.get("flowst:dock") || "{}") || {}; } catch { s = {}; }
+    const num = (v, d, lo, hi) => (typeof v === "number" && v >= lo && v <= hi ? v : d);
+    this.pos = ["right", "left", "bottom", "float"].includes(s.pos) ? s.pos : "right";
+    this.fw = num(s.w, .5, .25, .75);
+    this.fh = num(s.h, .42, .2, .75);
+    this.mq = matchMedia("(min-width: 901px)");
+    this.root.style.removeProperty("--dock-h");
+    window.addEventListener("resize", () => this.applyLayout());
+    if (this.mq.addEventListener) this.mq.addEventListener("change", () => this.applyLayout());
+    this.initDrag();
+    this.applyLayout();
+  }
+
+  saveLayout() { store.set("flowst:dock", JSON.stringify({ pos: this.pos, w: +this.fw.toFixed(3), h: +this.fh.toFixed(3) })); }
+
+  docked() { return this.isOpen() && !this.full && this.mq.matches && this.pos !== "float"; }
+
+  setPos(p) {
+    this.pos = p; this.saveLayout();
+    if (this.full) { this.setFull(false); }
+    if (!this.isOpen()) this.open(); else this.applyLayout();
+    if (this.tab === "repl") this.replTerm.input.focus(); else this.editor.ta.focus();
+  }
+
+  applyLayout() {
+    if (this.closeLayoutMenu) this.closeLayoutMenu();
+    const R = document.documentElement, mode = this.docked() ? this.pos : "";
+    for (const p of ["right", "left", "bottom"]) R.classList.toggle("dk-" + p, mode === p);
+    R.classList.toggle("dk-on", !!mode);
+    this.root.setAttribute("aria-modal", mode ? "false" : "true");
+    this.root.setAttribute("role", mode ? "complementary" : "dialog");
+    const tb = document.getElementById("topbar");
+    R.style.setProperty("--dock-top", (tb ? Math.round(tb.getBoundingClientRect().bottom) : 46) + "px");
+    if (mode) {
+      const w = Math.round(innerWidth * this.fw), hh = Math.round(innerHeight * this.fh);
+      R.style.setProperty("--dock-w", w + "px"); R.style.setProperty("--dock-h", hh + "px");
+      const avail = mode === "bottom" ? Infinity : innerWidth - w;
+      R.classList.toggle("dk-narrow", avail < 1180); R.classList.toggle("dk-tiny", avail < 860);
+    } else {
+      R.classList.remove("dk-narrow", "dk-tiny");
+      R.style.removeProperty("--dock-w"); R.style.removeProperty("--dock-h");
+    }
+    if (this.syncPosUi) this.syncPosUi();
+  }
+
+  /** Drag the title bar to the left, right or bottom of the screen to dock there; the middle floats. */
+  initDrag() {
+    const bar = this.root.querySelector(".dk-strip");
+    const names = { left: "Dock left half", right: "Dock right half", bottom: "Dock bottom", float: "Floating window" };
+    bar.addEventListener("pointerdown", e => {
+      if (e.button !== 0 || e.target.closest("button:not(.dk-tab)") || !this.mq.matches || this.full) return;
+      const x0 = e.clientX, y0 = e.clientY;
+      let drag = false, zone = null;
+      const prev = el("div", { id: "dock-snap" });
+      const pick = (x, y) => (x < innerWidth * .26 ? "left" : x > innerWidth * .74 ? "right" : y > innerHeight * .72 ? "bottom" : "float");
+      const move = ev => {
+        if (!drag) {
+          if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 6) return;
+          drag = true; document.body.append(prev); document.documentElement.classList.add("dk-dragging");
+        }
+        zone = pick(ev.clientX, ev.clientY); prev.dataset.zone = zone; prev.textContent = names[zone];
+      };
+      const end = () => {
+        window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", end);
+        window.removeEventListener("pointercancel", cancel); window.removeEventListener("keydown", key, true);
+        prev.remove(); document.documentElement.classList.remove("dk-dragging");
+        if (drag && zone && zone !== this.pos) this.setPos(zone);
+      };
+      const cancel = () => { zone = null; end(); };
+      const key = ev => { if (ev.key === "Escape") { ev.stopPropagation(); cancel(); } };
+      window.addEventListener("pointermove", move); window.addEventListener("pointerup", end);
+      window.addEventListener("pointercancel", cancel); window.addEventListener("keydown", key, true);
     });
   }
 }
@@ -14269,7 +14588,7 @@ window.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     if (overlayOpen()) { closeOverlay(); e.preventDefault(); }
     else if (document.body.classList.contains("nav-open")) { toggleNav(false); e.preventDefault(); }
-    else if (dock && dock.isOpen()) { const onPlayground = location.hash.startsWith("#/playground"); dock.close(); if (onPlayground) location.hash = "#/"; e.preventDefault(); }
+    else if (dock && dock.isOpen() && (!dock.docked() || dock.root.contains(document.activeElement))) { const onPlayground = location.hash.startsWith("#/playground"); dock.close(); if (onPlayground) location.hash = "#/"; e.preventDefault(); }
     return;
   }
   if ((e.ctrlKey || e.metaKey) && e.key === "`") { e.preventDefault(); dock.toggle(); return; }
@@ -15892,7 +16211,7 @@ function filesInitDock(d) {
     const f = fileById(d.fileId);
     d.fileLabel.textContent = f ? f.name : "Scratch pad";
     d.fileLabel.classList.toggle("scratch", !f);
-    d.saveBtn.textContent = f ? "Save version" : "Save as file";
+    d.saveBtn.querySelector(".sr").textContent = f ? "Save version" : "Save as file";
     d.saveBtn.title = f ? "Keep this version for revision (Ctrl+S)" : "Turn this code into a saved file (Ctrl+S)";
     if (refreshList && d.filesOpen) d.renderFiles();
   };
